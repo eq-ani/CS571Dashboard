@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify Chart Explorer</title>
+<link rel="stylesheet" href="./css/style.css">
+<main>
+  <header><p class="eyebrow">CS571 · Dashboard prototype</p><h1>Spotify Chart Explorer</h1><p>Compare which songs charted, how long they stayed, and where they ranked.</p></header>
+  <div class="filters" aria-label="Chart filters">
+    <fieldset><legend>Countries</legend><label><input type="checkbox" value="US" checked> United States</label><label><input type="checkbox" value="BR" checked> Brazil</label><label><input type="checkbox" value="JP" checked> Japan</label></fieldset>
+    <label>From <input id="start" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-01"></label>
+    <label>Through <input id="end" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-31"></label>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="view-head"><div><h2 id="overview-title">Country comparison</h2><p id="overview-note">Days in the daily top 50. Select a song to see its rank history.</p></div>
+    <div class="controls"><label>Find a song or artist <input type="search" id="search" placeholder="Search all songs"></label>
+    <label>Sort by <select id="sort"><option value="examples">Featured examples</option><option value="reach">Countries charted</option><option value="days">Total chart days</option></select></label></div></div>
+    <div class="table-wrap"><table id="heatmap" aria-describedby="overview-note"><thead></thead><tbody></tbody></table></div>
+    <div class="view-foot"><p id="match-count" aria-live="polite"></p><div id="legend" aria-label="Heatmap legend"></div><div id="paging"><button id="prev">Previous</button> <button id="next">Next</button></div></div>
+  </section>
+  <section id="detail" aria-labelledby="detail-title" hidden>
+    <div class="view-head"><div><h2 id="detail-title">Daily rank history</h2><p id="detail-period"></p></div><label>Pin a reference track <select id="reference"></select></label></div>
+    <div id="series-key"></div><div id="rank-plots"></div>
+    <p class="footnote">Gaps mean the track was outside the top 50. All charts in this date window are complete.</p>
+  </section>
+  <footer>Source: <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Asaniczka, Top Spotify Songs in 73 Countries</a> · Version 608 · May 2025 extract</footer>
+</main>
+<script src="./vendor/d3.min.js"></script>
+<script src="./js/charts.js"></script>
+</html>
