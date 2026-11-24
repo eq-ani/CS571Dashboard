@@ -35,10 +35,12 @@ tbody th { padding:0; }
 tfoot,footer { padding:2px 0; }
 #legend { display:flex; align-items:center; gap:5px; font-size:.82rem; }
 .swatch { display:inline-block; width:22px; height:14px; border:1px solid #adc2bd; }
-#series-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:.8rem; }
+#series-key,#genre-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:.8rem; }
 .key-line { display:inline-block; width:16px; height:3px; vertical-align:middle; margin-right:5px; }
 .rank-panel { border-top:1px solid #dbe7e4; padding-top:8px; margin-top:6px; }
 .rank-panel p { font-size:.8rem; color:#425954; }
-.rank-panel svg { display:block; width:100%; height:auto; }
+#genre-plot svg,.rank-panel svg { display:block; width:100%; height:auto; }
+.genre-key { display:inline-flex; align-items:center; }
+.axis-label { fill:#425954; font-size:11px; font-weight:bold; }
 a { color:#13574b; }
 @media(max-width:670px){ main{padding:16px 12px} section,.filters{padding:12px} h1{font-size:1.9rem} }

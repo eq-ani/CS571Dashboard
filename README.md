@@ -6,7 +6,7 @@ Run the interactive dashboard from the project root:
 python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The first view shows days in the top 50 by song and country. Search or sort the table, select a song to see its daily rank history, and pin a reference track to compare both on the same scale. The country and date filters apply to both views.
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The first view shows days in the top 50 by song and country. Search or sort the table, select a song to see its daily rank history, and pin a reference track to compare both on the same scale. A second view plots weighted genre popularity by day for the selected countries. Country, month, and date filters apply to the dashboard.
 
 ## Project structure
 
@@ -17,11 +17,11 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The first view shows days i
 | `docs/css/style.css` | Layout and visual styling |
 | `docs/data/may-2025.json` | Compact data extract loaded in the browser |
 | `docs/vendor/` | Bundled D3 and its license |
-| `scripts/prepare_data.py` | Rebuilds the extract from the original CSV |
+| `scripts/prepare_data.py` | Rebuilds one or more monthly extracts from the original CSV |
 
 ## Data
 
-The bundled extract covers the United States, Brazil, and Japan from May 1 through May 31, 2025. It comes from [Asaniczka, Top Spotify Songs in 73 Countries](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated), version 608. Rebuild it with `python3 scripts/prepare_data.py /path/to/universal_top_spotify_songs.csv`. A null rank in this extract means outside the top 50; the script checks that all 93 country-day charts are complete before exporting. The raw Kaggle CSV is not included and is not needed to run the dashboard. If downloaded later, keep it in the ignored `data/kaggle/` folder.
+The bundled extract covers the United States, Brazil, and Japan from May 1 through May 31, 2025. It comes from [Asaniczka, Top Spotify Songs in 73 Countries](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated), version 608. Rebuild it with `python3 scripts/prepare_data.py /path/to/universal_top_spotify_songs.csv --month 2025-05`. Add `--month` for other months and `--markets US BR JP` to change the countries. A null rank in this extract means outside the top 50; the script checks that all 93 country-day charts are complete before exporting. The raw Kaggle CSV is not included and is not needed to run the dashboard. If downloaded later, keep it in the ignored `data/kaggle/` folder.
 
 ## Contribution workflow
 
