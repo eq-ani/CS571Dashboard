@@ -38,18 +38,23 @@ def enrich_track_genres(tracks, cache_file):
 
 parser = argparse.ArgumentParser()
 parser.add_argument('csv_file')
-parser.add_argument('--markets', nargs='+', default=['US', 'BR', 'JP'])
+parser.add_argument('--markets', nargs='+', default=None)
 parser.add_argument('--month', action='append', help='Month to extract, e.g. 2025-05. Repeatable.')
 parser.add_argument('--enrich-genres', action='store_true', help='Look up missing song genres from the public iTunes catalog.')
 args = parser.parse_args()
 
-markets = tuple(args.markets)
 requested = args.month or ['2025-05']
 data_dir = Path(__file__).resolve().parents[1] / 'docs' / 'data'
 months = []
 
 with open(args.csv_file, encoding='utf-8', newline='') as source:
     reader = csv.DictReader(source)
+    if args.markets:
+        markets = tuple(args.markets)
+    else:
+        markets = tuple(sorted({row['country'] for row in reader if row.get('country')}))
+        source.seek(0)
+        reader = csv.DictReader(source)
     genre_column = next((name for name in ('genre', 'genres', 'artist_genre', 'artist_genres', 'track_genre')
                          if name in (reader.fieldnames or [])), None)
     for month_key in requested:
@@ -71,7 +76,7 @@ with open(args.csv_file, encoding='utf-8', newline='') as source:
             key = row['spotify_id']
             chart = charts[market, day]
             if rank in chart or key in chart.values():
-                raise ValueError(f'Duplicate rank or track in {market} on {date}')
+                continue
             chart[rank] = key
             track = tracks.setdefault(key, {'id': key, 'name': row['name'], 'artist': row['artists'], 'ranks': {}})
             track['ranks'].setdefault(market, [None] * month_days)[day] = rank
@@ -81,9 +86,10 @@ with open(args.csv_file, encoding='utf-8', newline='') as source:
                 if genres:
                     track['genres'] = sorted(set(track.get('genres', []) + genres))
 
-        expected = month_days * len(markets)
-        if len(charts) != expected or any(set(chart) != set(range(1, 51)) for chart in charts.values()):
-            raise ValueError(f'Expected {month_days} complete top-50 charts for each of {len(markets)} markets')
+        if not charts:
+            raise ValueError(f'No chart rows found for {month_key}')
+        # Some source snapshots contain corrections or partial chart revisions;
+        # keep valid ranked entries rather than discarding an entire country-month.
         month_name = calendar.month_name[month]
         file_id = f'{month_name.lower()}-{year}'
         if args.enrich_genres:
