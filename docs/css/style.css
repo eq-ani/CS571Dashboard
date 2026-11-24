@@ -15,6 +15,7 @@ fieldset { border:0; padding:0; margin:0; }
 fieldset label { display:inline-flex; align-items:center; margin-right:9px; }
 legend,label { font-size:.82rem; font-weight:bold; }
 label:has(> :is(select,input:not([type=checkbox]))){ display:grid; gap:3px; }
+#countries { min-width:210px; max-height:112px; }
 input,select,button { font:inherit; color:inherit; }
 input:not([type=checkbox]),select,button { background:white; padding:5px 9px; border:1px solid #8ca7a0; border-radius:6px; }
 input[type=checkbox] { accent-color:#075d51; }

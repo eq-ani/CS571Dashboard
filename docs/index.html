@@ -5,12 +5,12 @@
 <title>Spotify Chart Explorer</title>
 <link rel="stylesheet" href="./css/style.css">
 <main>
-  <header><p class="eyebrow">CS571 · Dashboard prototype</p><h1>Spotify Chart Explorer</h1><p>Compare which songs charted, how long they stayed, and where they ranked.</p></header>
+  <header><p class="eyebrow">CS571 · Dashboard prototype</p><h1>Spotify Chart Explorer</h1><p>Compare which songs on Spotify were in the charts, and see how long they stayed and where they ranked across different countries.</p></header>
   <div class="filters" aria-label="Chart filters">
-    <fieldset><legend>Countries</legend><label><input type="checkbox" value="US" checked> United States</label><label><input type="checkbox" value="BR" checked> Brazil</label><label><input type="checkbox" value="JP" checked> Japan</label></fieldset>
-    <label>Month <select id="month"><option value="may-2025">May 2025</option></select></label>
-    <label>From <input id="start" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-01"></label>
-    <label>Through <input id="end" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-31"></label>
+    <label>Countries <select id="countries" multiple size="4"><option value="US" selected>United States</option><option value="BR" selected>Brazil</option><option value="JP" selected>Japan</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="DE">Germany</option><option value="FR">France</option><option value="MX">Mexico</option><option value="IN">India</option><option value="KR">South Korea</option><option value="ES">Spain</option></select></label>
+    <label>Month <select id="month"><option value="may-2025">May 2025</option><option value="2025">2025 (full year)</option></select></label>
+    <label>From <input id="start" type="date" min="2025-01-01" max="2025-12-31" value="2025-01-01"></label>
+    <label>Through <input id="end" type="date" min="2025-01-01" max="2025-12-31" value="2025-12-31"></label>
   </div>
   <p id="error" role="alert" hidden></p>
   <section id="overview" aria-labelledby="overview-title">
@@ -23,7 +23,7 @@
   <section id="detail" aria-labelledby="detail-title" hidden>
     <div class="view-head"><div><h2 id="detail-title">Daily rank history</h2><p id="detail-period"></p></div><label>Pin a reference track <select id="reference"></select></label></div>
     <div id="series-key"></div><div id="rank-plots"></div>
-    <p class="footnote">Gaps mean the track was outside the top 50. All charts in this date window are complete.</p>
+    <p class="footnote">Any gaps indicate that the track was outside the top 50. All charts in this date window are complete.</p>
   </section>
   <section id="genre" aria-labelledby="genre-title">
     <div class="view-head"><div><h2 id="genre-title">Genre popularity over time</h2><p id="genre-note">Weighted daily chart presence in the selected countries.</p></div></div>
