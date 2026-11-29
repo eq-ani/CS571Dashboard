@@ -15,6 +15,7 @@ fieldset { border:0; padding:0; margin:0; }
 fieldset label { display:inline-flex; align-items:center; margin-right:9px; }
 legend,label { font-size:.82rem; font-weight:bold; }
 label:has(> :is(select,input:not([type=checkbox]))){ display:grid; gap:3px; }
+#countries { min-width:210px; max-height:112px; }
 input,select,button { font:inherit; color:inherit; }
 input:not([type=checkbox]),select,button { background:white; padding:5px 9px; border:1px solid #8ca7a0; border-radius:6px; }
 input[type=checkbox] { accent-color:#075d51; }
@@ -35,10 +36,23 @@ tbody th { padding:0; }
 tfoot,footer { padding:2px 0; }
 #legend { display:flex; align-items:center; gap:5px; font-size:.82rem; }
 .swatch { display:inline-block; width:22px; height:14px; border:1px solid #adc2bd; }
-#series-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:.8rem; }
+#series-key,#genre-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:.8rem; }
 .key-line { display:inline-block; width:16px; height:3px; vertical-align:middle; margin-right:5px; }
-.rank-panel { border-top:1px solid #dbe7e4; padding-top:8px; margin-top:6px; }
+.rank-panel,.genre-panel { border-top:1px solid #dbe7e4; padding-top:8px; margin-top:6px; }
 .rank-panel p { font-size:.8rem; color:#425954; }
-.rank-panel svg { display:block; width:100%; height:auto; }
+.chart-scroll { overflow-x:auto; }
+.chart-scroll svg { display:block; width:100%; min-width:640px; height:auto; }
+.chart-scroll svg text { font-family:Arial,sans-serif; font-size:11px; fill:#425954; }
+.genre-key,.market { display:inline-flex; align-items:center; }
+.genre-key { font-size:inherit; font-weight:normal; padding:3px 6px; }
+.genre-key[aria-pressed=true] { background:#dff1ec; border-color:#2d8170; }
+.chart-values { margin:8px 0; font-size:.82rem; }
+.chart-values summary { cursor:pointer; color:#13574b; }
+.chart-values th,.chart-values td { white-space:nowrap; padding:4px 8px; width:auto; font-size:.82rem; }
+#coverage { margin:0 0 12px; }
+#genre-coverage { margin:8px 0; }
+#loading { margin:0 0 12px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.axis-label { fill:#425954; font-size:11px; font-weight:bold; }
 a { color:#13574b; }
 @media(max-width:670px){ main{padding:16px 12px} section,.filters{padding:12px} h1{font-size:1.9rem} }

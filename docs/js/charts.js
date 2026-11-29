@@ -1,46 +1,137 @@
-const markets = {US: 'United States', BR: 'Brazil', JP: 'Japan'};
-const colors = {US: '#235cbd', BR: '#14755b', JP: '#a13468'};
+const markets = {
+  AR:'Argentina',BY:'Belarus',KZ:'Kazakhstan',PA:'Panama',VE:'Venezuela',AU:'Australia',AT:'Austria',BE:'Belgium',BO:'Bolivia',BR:'Brazil',BG:'Bulgaria',CA:'Canada',CL:'Chile',CO:'Colombia',CR:'Costa Rica',CY:'Cyprus',CZ:'Czechia',DK:'Denmark',DO:'Dominican Republic',EC:'Ecuador',EE:'Estonia',EG:'Egypt',SV:'El Salvador',FI:'Finland',FR:'France',DE:'Germany',GR:'Greece',GT:'Guatemala',HN:'Honduras',HK:'Hong Kong',HU:'Hungary',IS:'Iceland',IN:'India',ID:'Indonesia',IE:'Ireland',IL:'Israel',IT:'Italy',JP:'Japan',LV:'Latvia',LT:'Lithuania',LU:'Luxembourg',MY:'Malaysia',MT:'Malta',MX:'Mexico',MA:'Morocco',NL:'Netherlands',NZ:'New Zealand',NI:'Nicaragua',NG:'Nigeria',NO:'Norway',PY:'Paraguay',PE:'Peru',PH:'Philippines',PL:'Poland',PT:'Portugal',RO:'Romania',SA:'Saudi Arabia',SG:'Singapore',SK:'Slovakia',ZA:'South Africa',KR:'South Korea',ES:'Spain',SE:'Sweden',CH:'Switzerland',TW:'Taiwan',TH:'Thailand',TR:'Türkiye',UA:'Ukraine',AE:'United Arab Emirates',GB:'United Kingdom',US:'United States',UY:'Uruguay',VN:'Vietnam',PK:'Pakistan'
+};
+const countryPalette = ['#235cbd','#14755b','#a13468','#d17a22','#6a4c93','#168aad','#c23b22','#557a95','#8b6d31','#4b8f29','#9c3f84','#327a81'];
+const colors = {US: countryPalette[0], BR: countryPalette[1], JP: countryPalette[2]};
+const countryColor = code => colors[code] ?? countryPalette[(Object.keys(markets).indexOf(code) % countryPalette.length)];
 const featured = ['7so0lgd0zP2Sbgs2d7a1SZ', '2RkZ5LkEzeHGRsmDqKwmaJ',
   '4wJ5Qq0jBN4ajy7ouZIV1c', '3huSUfmhUr4entz2S0G31O', '3M4HJl7D77l86gL1QXGJHG'];
-const day = d => new Date(Date.UTC(2025, 4, d + 1));
+let monthInfo = {id: 'may-2025', label: 'May 2025', year: 2025, month: 5, days: 31};
+const day = d => d3.utcDay.offset(new Date(Date.UTC(monthInfo.year, monthInfo.month - 1, 1)), d);
 const dateLabel = d3.utcFormat('%b %d');
+const isoDate = d3.utcFormat('%Y-%m-%d');
 const $ = selector => document.querySelector(selector);
 const pageSize = 5;
-let tracks, selected, pinned, page = 0;
+const plotSize = {w: 958, h: 210, left: 52, right: 32, top: 24, bottom: 30};
+let tracks = [], selected, pinned, page = 0, loading = true;
+let coverage = new Map(), selectedGenre = null;
+const genreColors = d3.scaleOrdinal([...countryPalette, '#5c477e', '#007a78', '#9b3a58', '#8a6500', '#40632b', '#3d5480', '#9a4f19', '#615b45']);
 const chartRank = (track, market, i) => track.ranks[market]?.[i] ?? null;
+const completeChart = (market, i) => coverage.get(market)?.[i] === true;
+const periodLabel = days => `${dateLabel(day(days[0]))}–${dateLabel(day(days.at(-1)))} ${monthInfo.year}`;
 
 function range() {
-  const start = Number($('#start').value.slice(-2)) - 1;
-  const end = Number($('#end').value.slice(-2)) - 1;
-  return start >= 0 && end < 31 && start <= end ? d3.range(start, end + 1) : [];
+  const startValue = $('#start').value, endValue = $('#end').value;
+  const parse = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? d3.utcParse('%Y-%m-%d')(value) : null;
+  const startDate = parse(startValue), endDate = parse(endValue);
+  if (!startDate || !endDate || isoDate(startDate) !== startValue || isoDate(endDate) !== endValue) return [];
+  const start = d3.utcDay.count(day(0), startDate), end = d3.utcDay.count(day(0), endDate);
+  return start >= 0 && end < monthInfo.days && start <= end ? d3.range(start, end + 1) : [];
+}
+
+function chartCoverage(data, days) {
+  const charts = new Map();
+  for (const track of data) {
+    for (const [market, ranks] of Object.entries(track.ranks)) {
+      if (!charts.has(market)) charts.set(market, Array.from({length: days}, () => []));
+      ranks.forEach((rank, i) => {
+        if (rank !== null && i < days) charts.get(market)[i].push(rank);
+      });
+    }
+  }
+  return new Map([...charts].map(([market, charts]) => [market, charts.map(ranks =>
+    ranks.length === 50 && new Set(ranks).size === 50 && ranks.every(rank => Number.isInteger(rank) && rank >= 1 && rank <= 50))]));
+}
+
+function mergeMonths(months, datasets) {
+  const start = new Date(Date.UTC(months[0].year, months[0].month - 1, 1));
+  const last = months.at(-1);
+  const days = d3.utcDay.count(start, new Date(Date.UTC(last.year, last.month - 1, last.days))) + 1;
+  const merged = new Map();
+  datasets.forEach((data, index) => {
+    const segment = months[index];
+    const offset = d3.utcDay.count(start, new Date(Date.UTC(segment.year, segment.month - 1, 1)));
+    for (const track of data) {
+      if (!merged.has(track.id)) merged.set(track.id, {...track, ranks: {}});
+      const target = merged.get(track.id);
+      if (track.genres && track.genreSource) {
+        target.genres = track.genres;
+        target.genreSource = track.genreSource;
+      }
+      for (const [market, ranks] of Object.entries(track.ranks)) {
+        target.ranks[market] ??= Array(days).fill(null);
+        ranks.forEach((rank, i) => { target.ranks[market][offset + i] = rank; });
+      }
+    }
+  });
+  return {tracks: [...merged.values()], days};
+}
+
+function timePlot(panel, days, domain, ticks, label, format) {
+  const {h, left, right, top, bottom} = plotSize;
+  const w = Math.max(640, Math.min(plotSize.w, panel.node().clientWidth));
+  const svg = panel.append('div').attr('class', 'chart-scroll').attr('tabindex', 0)
+    .attr('role', 'region').attr('aria-label', `${label}. Scroll horizontally on small screens.`)
+    .append('svg').attr('viewBox', [0, 0, w, h]).attr('role', 'img').attr('aria-label', label);
+  const x = d3.scaleUtc([day(days[0]), day(days.at(-1))], [left, w - right]);
+  const y = d3.scaleLinear(domain, [top, h - bottom]);
+  const axis = d3.axisLeft(y).tickValues(ticks).tickSize(-(w - left - right));
+  if (format) axis.tickFormat(format);
+  svg.append('g').attr('transform', `translate(${left},0)`).call(axis)
+    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke', '#dbe7e4'));
+  const step = Math.max(1, Math.ceil((days.length - 1) / 6));
+  const dates = days.filter((_, i) => i % step === 0 || i === days.length - 1);
+  svg.append('g').attr('transform', `translate(0,${h - bottom})`)
+    .call(d3.axisBottom(x).tickValues(dates.map(day)).tickFormat(dateLabel));
+  return {svg, x, y};
+}
+
+function dailyValues(panel, headers, rows) {
+  const details = panel.append('details').attr('class', 'chart-values');
+  details.append('summary').text('View daily values');
+  const table = details.append('div').attr('class', 'table-wrap').attr('tabindex', 0)
+    .attr('role', 'region').attr('aria-label', 'Daily values. Scroll horizontally for more columns.').append('table');
+  table.append('caption').attr('class', 'sr-only').text('Daily values for the displayed chart');
+  table.append('thead').append('tr').selectAll('th').data(headers).join('th').attr('scope', 'col').text(d => d);
+  table.append('tbody').selectAll('tr').data(rows).join('tr').each(function(row) {
+    d3.select(this).append('th').attr('scope', 'row').text(row[0]);
+    d3.select(this).selectAll('td').data(row.slice(1)).join('td').text(d => d);
+  });
 }
 
 function render() {
+  if (loading) return;
   const days = range();
-  const countries = [...document.querySelectorAll('.filters input:checked')].map(el => el.value);
-  const error = $('#error');
-  error.hidden = Boolean(days.length && countries.length);
-  error.textContent = !days.length ? 'Choose a valid date range in May 2025.' : 'Select at least one country.';
-  $('#overview').hidden = !error.hidden;
+  const countries = [...$('#countries').selectedOptions].map(el => el.value);
+  const valid = Boolean(days.length && countries.length);
+  $('#error').hidden = valid;
+  $('#error').textContent = !days.length ? `Choose a valid date range in ${monthInfo.label}.` : 'Select at least one country.';
+  $('#overview').hidden = !valid;
   $('#detail').hidden = true;
-  if (!error.hidden) return;
+  $('#genre').hidden = !valid;
+  $('#coverage').hidden = !valid;
+  if (!valid) return;
 
-  const count = (track, country) => d3.sum(days, i => Number(chartRank(track, country, i) !== null));
+  const countryDays = new Map(countries.map(country => [country, days.filter(i => completeChart(country, i))]));
+  const completeDays = country => countryDays.get(country);
+  const count = (track, country) => !track.ranks[country] ? 0 : d3.sum(completeDays(country), i => Number(chartRank(track, country, i) !== null));
+  const completeCount = d3.sum(countries, country => completeDays(country).length);
+  $('#coverage').textContent = `${periodLabel(days)} · ${countries.length} countries · ${completeCount}/${days.length * countries.length} complete country-day charts. Counts exclude unavailable or incomplete charts; — means no complete charts.`;
   const query = $('#search').value.trim().toLowerCase();
   const rows = tracks.map(track => {
-    const counts = countries.map(country => count(track, country));
-    return {track, counts, total: d3.sum(counts), reach: counts.filter(Boolean).length};
+    const counts = countries.map(country => completeDays(country).length ? count(track, country) : null);
+    return {track, counts, total: d3.sum(counts), reach: counts.filter(d => d > 0).length};
   }).filter(d => d.reach && `${d.track.name} ${d.track.artist}`.toLowerCase().includes(query));
   const featuredOrder = row => featured.includes(row.track.id) ? featured.indexOf(row.track.id) : Infinity;
   const sort = $('#sort').value;
   rows.sort((a, b) => (sort === 'examples' ? featuredOrder(a) - featuredOrder(b) :
-    sort === 'reach' ? b.reach - a.reach : b.total - a.total) ||
-    b.total - a.total || d3.ascending(a.track.name, b.track.name));
+    sort === 'reach' ? b.reach - a.reach : b.total - a.total) || b.total - a.total || d3.ascending(a.track.name, b.track.name));
+  if (!selected && rows.length) selected = rows[0].track.id;
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const visible = rows.slice(page * pageSize, (page + 1) * pageSize);
   const fill = d3.scaleSequential([0, days.length], d3.interpolateBuGn);
   d3.select('#heatmap thead').selectAll('tr').data([null]).join('tr').selectAll('th')
-    .data(['Song / artist', ...countries.map(c => markets[c])]).join('th').attr('scope', 'col').text(d => d);
+    .data(['Song / artist', ...countries.map(c => markets[c] || c)]).join('th').attr('scope', 'col').text(d => d);
   const tr = d3.select('#heatmap tbody').selectAll('tr').data(visible, d => d.track.id).join('tr');
   const buttons = tr.selectAll('th').data(d => [d.track]).join('th').attr('scope', 'row')
     .selectAll('button').data(d => [d]).join('button').attr('class', 'song')
@@ -49,8 +140,8 @@ function render() {
   buttons.selectAll('span').data(d => [d.name]).join('span').text(d => d);
   buttons.selectAll('small').data(d => [d.artist]).join('small').text(d => d);
   tr.selectAll('td').data(d => d.counts).join('td')
-    .style('background', fill).style('color', d => d / days.length > .62 ? 'white' : '#152826')
-    .text(d => d);
+    .style('background', d => d === null ? '#f0f5f4' : fill(d)).style('color', d => d / days.length > .62 ? 'white' : '#152826')
+    .text(d => d === null ? '—' : d);
   $('#match-count').textContent = rows.length ? `${page * pageSize + 1}–${page * pageSize + visible.length} of ${rows.length} songs` : 'No matching songs';
   $('#prev').disabled = page === 0;
   $('#next').disabled = (page + 1) * pageSize >= rows.length;
@@ -60,62 +151,184 @@ function render() {
   legend.selectAll('.swatch').data(d3.range(6)).join('span').attr('class', 'swatch')
     .attr('aria-hidden', 'true').style('background', d => fill(days.length * d / 5));
   legend.append('span').text(days.length);
-
-  if (selected) renderDetail(days, countries, count);
+  if (selected) renderDetail(days, countries, count, completeDays);
+  renderGenre(days, countries);
 }
 
-function renderDetail(days, countries, count) {
+function genreNames(track) {
+  const source = track.genreSource;
+  if (!source || !(source.source === 'CSV' || source.source === 'iTunes' && source.match === 'exact-title-primary-artist' && source.trackId)) return [];
+  return Array.isArray(track.genres) ? track.genres.filter(Boolean) : [];
+}
+
+function genreData(data, days, countries, isComplete) {
+  const daily = days.map(i => ({i, total: 0, classified: 0,
+    counts: countries.every(country => isComplete(country, i)) ? new Map() : null}));
+  for (const track of data) {
+    const genre = genreNames(track)[0];
+    for (const country of countries) {
+      if (!track.ranks[country]) continue;
+      for (const entry of daily) {
+        if (!entry.counts || chartRank(track, country, entry.i) === null) continue;
+        entry.total++;
+        if (genre) { entry.classified++; entry.counts.set(genre, (entry.counts.get(genre) || 0) + 1); }
+      }
+    }
+  }
+  return daily;
+}
+
+function renderGenre(days, countries) {
+  $('#genre-period').textContent = `${periodLabel(days)} · ${countries.length} country panels · Daily chart share (%)`;
+  const panels = countries.map(country => ({country, daily: genreData(tracks, days, [country], completeChart)}));
+  const totals = d3.rollups(panels.flatMap(panel => panel.daily.flatMap(d => [...(d.counts || [])])),
+    values => d3.sum(values, d => d[1]), d => d[0])
+    .sort((a, b) => d3.descending(a[1], b[1]) || d3.ascending(a[0], b[0]));
+  const genres = totals.slice(0, 8).map(([genre]) => genre);
+  for (const panel of panels) {
+    panel.series = genres.map(genre => ({genre, values: panel.daily.map(d => ({i: d.i,
+      score: d.counts && d.total ? (d.counts.get(genre) || 0) / d.total : null}))}));
+  }
+  const maximum = d3.max(panels, panel => d3.max(panel.series, series => d3.max(series.values, value => value.score))) || 0;
+  const ceiling = Math.max(.1, Math.ceil(maximum * 10) / 10);
+  if (!genres.includes(selectedGenre)) selectedGenre = null;
+  const key = d3.select('#genre-key').selectAll('button').data(genres, d => d).join('button')
+    .attr('type', 'button').attr('class', 'genre-key').attr('aria-pressed', d => String(d === selectedGenre))
+    .attr('aria-label', d => `Highlight ${d} in every country`).on('click', (_, d) => { selectedGenre = selectedGenre === d ? null : d; renderGenre(days, countries); });
+  key.each(function(d) { d3.select(this).selectAll('i').data([d]).join('i').attr('class', 'key-line').attr('aria-hidden', 'true').style('background', genreColors(d)); });
+  key.selectAll('span').data(d => [d]).join('span').text(d => d);
+  const plot = d3.select('#genre-plot');
+  plot.selectAll('*').remove();
+  $('#genre-coverage').textContent = `Showing the same ${genres.length} of ${totals.length} classified genres in each country, ranked by total chart entries across the selection. All panels use the same date and percentage scales. Select a legend label to highlight that genre in every panel.`;
+  for (const {country, daily, series} of panels) {
+    const name = markets[country] || country;
+    const panel = plot.append('div').attr('class', 'genre-panel').attr('data-country', country);
+    panel.append('h3').text(name);
+    const total = d3.sum(daily, d => d.total), classified = d3.sum(daily, d => d.classified);
+    const validDays = daily.filter(d => d.counts).length;
+    panel.append('p').attr('class', 'footnote').text(`${validDays}/${days.length} complete chart days · ${classified.toLocaleString()}/${total.toLocaleString()} chart entries classified${total ? ` (${d3.format('.1%')(classified / total)})` : ''}.${classified < total ? ' Partial genre coverage: unclassified entries may change the apparent genre mix.' : ''}`);
+    if (!validDays || !classified) {
+      panel.append('p').attr('class', 'footnote').text(!validDays ? 'No complete charts are available for this country in the selected dates.' : 'No verified genre labels are available for this country in the selected dates.');
+      continue;
+    }
+    const {svg, x, y} = timePlot(panel, days, [ceiling, 0], d3.ticks(0, ceiling, 4), `${name}: genre chart share for ${periodLabel(days)}. Higher percentages are at the top.`, d3.format('.0%'));
+    const line = d3.line().defined(d => d.score !== null).x(d => x(day(d.i))).y(d => y(d.score));
+    svg.selectAll('.genre-series').data(series, d => d.genre).join('path').attr('class', 'genre-series').attr('fill', 'none')
+      .attr('stroke', d => genreColors(d.genre)).attr('stroke-width', 2).attr('opacity', d => !selectedGenre || d.genre === selectedGenre ? 1 : .18).attr('d', d => line(d.values));
+    svg.selectAll('circle').data(series.flatMap(d => d.values.filter(v => v.score !== null).map(v => ({...v, genre: d.genre}))))
+      .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.score)).attr('r', 2.5)
+      .attr('fill', d => genreColors(d.genre)).attr('opacity', d => !selectedGenre || d.genre === selectedGenre ? 1 : .18)
+      .append('title').text(d => `${name}, ${d.genre}, ${dateLabel(day(d.i))}: ${d3.format('.1%')(d.score)} of chart entries`);
+    dailyValues(panel, ['Date', ...genres, 'Unclassified', 'Classified / all entries'], daily.map((d, index) =>
+      [isoDate(day(d.i)), ...series.map(s => s.values[index].score === null ? 'Chart unavailable' : d3.format('.1%')(s.values[index].score)), d.counts ? d3.format('.1%')((d.total - d.classified) / d.total) : 'Chart unavailable', d.counts ? `${d.classified} / ${d.total}` : 'Chart unavailable']));
+    panel.select('.chart-values caption').text(`${name}: daily genre chart shares`);
+  }
+}
+
+function renderDetail(days, countries, count, completeDays) {
+  const chosen = [selected, pinned].filter(Boolean).map(id => tracks.find(t => t.id === id)).filter(Boolean);
+  if (!chosen.length) return;
   $('#detail').hidden = false;
-  $('#detail-period').textContent = `${dateLabel(day(days[0]))}–${dateLabel(day(days.at(-1)))} 2025 · Daily top 50`;
+  $('#detail-period').textContent = `${periodLabel(days)} · Daily top 50`;
   const candidates = tracks.filter(t => t.id !== selected).sort((a, b) => d3.ascending(a.name, b.name));
   d3.select('#reference').selectAll('option').data([{id: '', name: 'None'}, ...candidates], d => d.id).join('option')
     .attr('value', d => d.id).text(d => d.artist ? `${d.name} — ${d.artist}` : d.name);
   $('#reference').value = pinned ?? '';
-  const key = d3.select('#series-key').selectAll('span.market').data(countries, d => d).join('span').attr('class', 'market').text(c => markets[c]);
-  key.insert('i', ':first-child').attr('class', 'key-line').style('background', c => colors[c]);
-  const panels = d3.select('#rank-plots').selectAll('.rank-panel')
-    .data([selected, pinned].filter(Boolean).map(id => tracks.find(t => t.id === id)), d => d.id)
-    .join('div').attr('class', 'rank-panel');
+  const key = d3.select('#series-key').selectAll('span.market').data(countries, d => d).join('span').attr('class', 'market');
+  key.each(function(c) {
+    const item = d3.select(this);
+    item.selectAll('i').data([c]).join('i').attr('class', 'key-line').attr('aria-hidden', 'true').style('background', countryColor(c));
+    item.selectAll('span').data([c]).join('span').text(d => markets[d] || d);
+  });
+  const panels = d3.select('#rank-plots').selectAll('.rank-panel').data(chosen, d => d.id).join('div').attr('class', 'rank-panel');
   panels.each(function(track) {
     const panel = d3.select(this);
     panel.selectAll('*').remove();
     panel.append('h3').text(`${track.name} — ${track.artist}`);
-    panel.append('p').text(countries.map(c => `${markets[c]}: ${count(track, c)}/${days.length} chart days`).join('   ·   '));
-    const w = 958, h = 153, left = 52, right = 32, top = 13, bottom = 27;
-    const svg = panel.append('svg').attr('viewBox', [0, 0, w, h]).attr('role', 'img')
-      .attr('aria-label', `Daily chart ranks for ${track.name}. Rank 1 is at the top.`);
-    const x = d3.scaleUtc([day(days[0]), day(days.at(-1))], [left, w - right]);
-    const y = d3.scaleLinear([1, 50], [top, h - bottom]);
-    const ranks = [1, 10, 20, 30, 40, 50];
-    svg.append('g').attr('transform', `translate(${left},0)`).call(d3.axisLeft(y).tickValues(ranks).tickSize(-(w - left - right)))
-      .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke', '#dbe7e4'));
-    const ticks = days.length > 9 ? days.filter((_, i) => i % 5 === 0) : days;
-    svg.append('g').attr('transform', `translate(0,${h - bottom})`).call(d3.axisBottom(x).tickValues(ticks.map(day)).tickFormat(dateLabel));
-    const data = countries.map(c => ({c, values: days.map(i => ({i, rank: chartRank(track, c, i)}))}));
+    panel.append('p').text(countries.map(c => `${markets[c] || c}: ${count(track, c)}/${completeDays(c).length} complete chart days`).join('   ·   '));
+    const {svg, x, y} = timePlot(panel, days, [1, 50], [1, 10, 20, 30, 40, 50], `Daily chart ranks for ${track.name}. Rank 1 is at the top.`);
+    const data = countries.map(c => ({c, values: days.map(i => ({i, rank: completeChart(c, i) ? chartRank(track, c, i) : null}))}));
     const line = d3.line().defined(d => d.rank !== null).x(d => x(day(d.i))).y(d => y(d.rank));
     svg.selectAll('.series').data(data).join('path').attr('class', 'series').attr('fill', 'none')
-      .attr('stroke', d => colors[d.c]).attr('stroke-width', 2).attr('d', d => line(d.values));
+      .attr('stroke', d => countryColor(d.c)).attr('stroke-width', 2).attr('d', d => line(d.values));
     svg.selectAll('circle').data(data.flatMap(({c, values}) => values.filter(d => d.rank !== null).map(d => ({...d, c}))))
       .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.rank)).attr('r', 2.5)
-      .attr('fill', d => colors[d.c]).append('title').text(d => `${markets[d.c]}, ${dateLabel(day(d.i))}: #${d.rank}`);
-    if (track.id === featured[0] && countries.includes('US') && days.includes(15) && days.includes(16)) {
-      svg.append('text').attr('x', x(day(16))).attr('y', y(31) + 14).attr('text-anchor', 'middle')
-        .attr('fill', colors.US).attr('font-size', 10).attr('font-weight', 'bold').text('May 16–17: #9 → #31');
-    }
+      .attr('fill', d => countryColor(d.c)).append('title').text(d => `${markets[d.c] || d.c}, ${dateLabel(day(d.i))}: #${d.rank}`);
+    dailyValues(panel, ['Date', ...countries.map(c => markets[c] || c)], days.map(i => [isoDate(day(i)), ...countries.map(c =>
+      !completeChart(c, i) ? 'Chart unavailable' : chartRank(track, c, i) === null ? 'Outside top 50' : `#${chartRank(track, c, i)}`)]));
   });
 }
 
-d3.json('./data/may-2025.json').then(data => {
-  tracks = data;
-  for (const selector of ['#search', '#sort', '#start', '#end', '.filters input[type=checkbox]']) {
+d3.json('./data/manifest.json').then(manifest => {
+  const months = manifest.months.slice().sort((a, b) => a.year - b.year || a.month - b.month);
+  const first = months[0], last = months.at(-1);
+  const combined = {id: 'all-months', label: `${first.label}–${last.label}`, year: first.year, month: first.month, combined: true};
+  const monthChoices = months.length > 1 ? [...months, combined] : months;
+  const availableCountries = manifest.markets;
+  const defaultCountries = ['US', 'BR', 'JP'];
+  const countryOrder = code => defaultCountries.includes(code) ? defaultCountries.indexOf(code) : Infinity;
+  d3.select('#countries').selectAll('option').data(availableCountries.slice().sort((a, b) => countryOrder(a) - countryOrder(b) || d3.ascending(markets[a] || a, markets[b] || b))).join('option')
+    .attr('value', d => d).property('selected', d => ['US', 'BR', 'JP'].includes(d)).text(d => markets[d] || d);
+  d3.select('#month').selectAll('option').data(monthChoices, d => d?.id).join('option').attr('value', d => d.id).text(d => d.label);
+  const loaded = new Map();
+  const getMonth = async month => {
+    if (!loaded.has(month.id)) loaded.set(month.id, await d3.json(`./data/${month.file || `${month.id}.json`}`));
+    return loaded.get(month.id);
+  };
+  let requestId = 0;
+  const loadMonth = async month => {
+    const request = ++requestId;
+    loading = true;
+    $('#loading').hidden = false;
+    $('#error').hidden = true;
+    for (const id of ['overview', 'detail', 'genre', 'coverage']) $(`#${id}`).hidden = true;
+    try {
+      const data = month.combined ? mergeMonths(months, await Promise.all(months.map(getMonth))) : {tracks: await getMonth(month), days: month.days};
+      if (request !== requestId) return;
+      monthInfo = {...month, days: data.days};
+      tracks = data.tracks;
+      coverage = chartCoverage(tracks, monthInfo.days);
+      const genres = [...new Set([...loaded.values()].flatMap(data => data.flatMap(genreNames)))].sort(d3.ascending);
+      // Extend the domain without reassigning colors already visible in this session.
+      genreColors.domain([...new Set([...genreColors.domain(), ...genres])]);
+      for (const id of ['start', 'end']) {
+        $(`#${id}`).min = isoDate(day(0));
+        $(`#${id}`).max = isoDate(day(monthInfo.days - 1));
+      }
+      $('#start').value = $('#start').min;
+      $('#end').value = $('#end').max;
+      selected = null; pinned = null; selectedGenre = null; page = 0;
+      loading = false;
+      $('#loading').hidden = true;
+      render();
+    } catch (error) {
+      if (request !== requestId) return;
+      loading = true;
+      $('#loading').hidden = true;
+      $('#error').hidden = false;
+      $('#error').textContent = 'Could not load this period. Choose another period or reload to retry.';
+      console.error(error);
+    }
+  };
+  for (const selector of ['#search', '#sort', '#start', '#end', '#countries']) {
     d3.selectAll(selector).on(selector === '#search' ? 'input' : 'change', () => { page = 0; render(); });
   }
+  d3.select('#month').on('change', event => loadMonth(monthChoices.find(m => m.id === event.target.value)));
   d3.select('#reference').on('change', event => { pinned = event.target.value || null; render(); });
   d3.select('#prev').on('click', () => { page--; render(); });
   d3.select('#next').on('click', () => { page++; render(); });
-  render();
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 150);
+  });
+  const initial = months.find(month => month.id === 'may-2025') || first;
+  $('#month').value = initial.id;
+  loadMonth(initial);
 }).catch(error => {
+  $('#loading').hidden = true;
+  for (const id of ['overview', 'detail', 'genre', 'coverage']) $(`#${id}`).hidden = true;
   $('#error').hidden = false;
-  $('#error').textContent = 'Could not load the chart data. Open this page from a local web server.';
+  $('#error').textContent = 'Could not load the chart data. Serve the project over HTTP and reload to retry.';
   console.error(error);
 });
