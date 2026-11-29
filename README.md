@@ -6,7 +6,7 @@ Run the interactive dashboard from the project root:
 python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The first view shows days in the top 50 by song and country. Search or sort the table, select a song to see its daily rank history, and pin a reference track to compare both on the same scale. A second view plots weighted genre popularity by day for the selected countries. Country, month, and date filters apply to the dashboard.
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The dashboard opens on May 2025 for the United States, Brazil, and Japan. Search or sort the country-comparison heatmap, select a song to see its daily rank history, and pin a reference track to compare both on the same scale. The third view shows daily genre chart share. Country, period, and date filters apply to all three views; song search and selection affect the song views. Select a genre legend label to highlight its series. Both timeline views include expandable daily-value tables for keyboard and touch access.
 
 ## Project structure
 
@@ -15,13 +15,25 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The first view shows days i
 | `docs/index.html` | Dashboard page and controls |
 | `docs/js/charts.js` | D3 views and shared interactions |
 | `docs/css/style.css` | Layout and visual styling |
-| `docs/data/may-2025.json` | Compact data extract loaded in the browser |
+| `docs/data/manifest.json` | Available countries and monthly extracts |
+| `docs/data/*-2025.json` | Monthly chart observations loaded in the browser |
+| `docs/data/genre-cache.json` | Cached genre lookup results and matched catalog records |
 | `docs/vendor/` | Bundled D3 and its license |
 | `scripts/prepare_data.py` | Rebuilds one or more monthly extracts from the original CSV |
 
 ## Data
 
-The bundled extract covers the United States, Brazil, and Japan from May 1 through May 31, 2025. It comes from [Asaniczka, Top Spotify Songs in 73 Countries](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated), version 608. Rebuild it with `python3 scripts/prepare_data.py /path/to/universal_top_spotify_songs.csv --month 2025-05`. Add `--month` for other months and `--markets US BR JP` to change the countries. A null rank in this extract means outside the top 50; the script checks that all 93 country-day charts are complete before exporting. The raw Kaggle CSV is not included and is not needed to run the dashboard. If downloaded later, keep it in the ignored `data/kaggle/` folder.
+The bundled extracts cover January through June 2025 across 72 country codes from [Asaniczka, Top Spotify Songs in 73 Countries](https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated), version 608. Coverage varies by country and date; June ends before the end of the month. The default May US/Brazil/Japan selection retains 93 complete country-day charts. The combined-period option preserves calendar positions and pads absent months rather than shifting observations.
+
+A complete country-day chart has exactly one observation at each rank from 1 through 50. The dashboard checks this in the loaded data, excludes incomplete charts from chart-day counts, and distinguishes unavailable charts from songs outside a complete top 50 in daily values. Missing or incomplete charts create gaps only in the affected country's genre panel.
+
+Genre chart share is `100 × entries assigned to a genre / 50` on a complete chart date, calculated separately for each country. Each selected country has its own panel with matching date and percentage scales and consistent genre colors. Each track uses one primary genre; unclassified entries remain in that country's denominator. The same eight genres with the most entries across the selected countries and dates are displayed in every panel. A shared legend highlights a genre across all panels, and each panel has its own coverage summary and daily-value table. The measure is neither listening volume nor a rank-weighted popularity score.
+
+Genre enrichment uses the [iTunes Search API](https://itunes.apple.com/search). Included matches require normalized title equality and a matching primary artist; their catalog IDs, returned titles, artists, and genre are recorded in each track's `genreSource`. Conflicting genre results are excluded. These are external catalog labels rather than Spotify genre metadata, and matching is conservative rather than proof of recording identity. Existing unverified labels were removed; incomplete metadata coverage is displayed in the dashboard and limits genre comparisons. The site makes no live catalog requests.
+
+Rebuild with `python3 scripts/prepare_data.py /path/to/universal_top_spotify_songs.csv --month 2025-05`. Repeat `--month` for other months and use `--markets US BR JP` to restrict countries. The manifest is replaced with the requested extraction scope. Add `--enrich-genres` to reuse matched catalog records and look up missing labels; enrichment stops on a rate limit, and rerunning later retries missing labels. Source CSV genre fields, when present, are recorded separately as CSV metadata. Duplicate ranks or track IDs and ranks outside 1–50 are rejected. The raw CSV is not included or needed to run the dashboard; keep downloads in the ignored `data/kaggle/` folder.
+
+Run the focused regression checks with `node --test tests/dashboard.test.cjs` and `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'`.
 
 ## Contribution workflow
 

@@ -8,11 +8,13 @@
   <header><p class="eyebrow">CS571 · Dashboard prototype</p><h1>Spotify Chart Explorer</h1><p>Compare which songs on Spotify were in the charts, and see how long they stayed and where they ranked across different countries.</p></header>
   <div class="filters" aria-label="Chart filters">
     <label>Countries <select id="countries" multiple size="4"><option value="US" selected>United States</option><option value="BR" selected>Brazil</option><option value="JP" selected>Japan</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="DE">Germany</option><option value="FR">France</option><option value="MX">Mexico</option><option value="IN">India</option><option value="KR">South Korea</option><option value="ES">Spain</option></select></label>
-    <label>Month <select id="month"><option value="may-2025">May 2025</option><option value="2025">2025 (full year)</option></select></label>
-    <label>From <input id="start" type="date" min="2025-01-01" max="2025-12-31" value="2025-01-01"></label>
-    <label>Through <input id="end" type="date" min="2025-01-01" max="2025-12-31" value="2025-12-31"></label>
+    <label>Period <select id="month"><option value="may-2025">May 2025</option></select></label>
+    <label>From <input id="start" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-01"></label>
+    <label>Through <input id="end" type="date" min="2025-05-01" max="2025-05-31" value="2025-05-31"></label>
   </div>
   <p id="error" role="alert" hidden></p>
+  <p id="loading" role="status" hidden>Loading chart data…</p>
+  <p id="coverage" class="footnote" aria-live="polite"></p>
   <section id="overview" aria-labelledby="overview-title">
     <div class="view-head"><div><h2 id="overview-title">Country comparison</h2><p id="overview-note">Days in the daily top 50. Select a song to see its rank history.</p></div>
     <div class="controls"><label>Find a song or artist <input type="search" id="search" placeholder="Search all songs"></label>
@@ -23,11 +25,14 @@
   <section id="detail" aria-labelledby="detail-title" hidden>
     <div class="view-head"><div><h2 id="detail-title">Daily rank history</h2><p id="detail-period"></p></div><label>Pin a reference track <select id="reference"></select></label></div>
     <div id="series-key"></div><div id="rank-plots"></div>
-    <p class="footnote">Any gaps indicate that the track was outside the top 50. All charts in this date window are complete.</p>
+    <p class="footnote">Rank 1 is the highest position. Gaps mean outside the top 50 on a complete chart, or an unavailable chart; daily values distinguish the two. Rank does not measure listening volume.</p>
   </section>
   <section id="genre" aria-labelledby="genre-title">
-    <div class="view-head"><div><h2 id="genre-title">Genre popularity over time</h2><p id="genre-note">Weighted daily chart presence in the selected countries.</p></div></div>
+    <div class="view-head"><div><h2 id="genre-title">Genre chart share over time</h2><p id="genre-period"></p></div></div>
+    <p id="genre-note" class="footnote">Compare one panel per country on matching scales. Each line shows a genre’s share of that country’s daily top 50, using one primary genre per track. This is chart presence, not streams or listening volume.</p>
     <div id="genre-key"></div><div id="genre-plot"></div>
+    <p id="genre-coverage" class="footnote" aria-live="polite"></p>
+    <p class="footnote">Genre labels use supplied source metadata or title-and-artist-matched iTunes catalog records. Unclassified entries remain in each country’s denominator. Missing or incomplete charts create gaps only in that country’s panel. Song search and selection affect song views; genre panels summarize all chart entries in the selected countries and dates.</p>
   </section>
   <footer>Source: <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Asaniczka, Top Spotify Songs in 73 Countries</a> · Version 608 · Monthly extracts</footer>
 </main>
