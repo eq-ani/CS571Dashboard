@@ -40,6 +40,9 @@ tfoot,footer { padding:2px 0; }
 .key-line { display:inline-block; width:16px; height:3px; vertical-align:middle; margin-right:5px; }
 .rank-panel,.genre-panel { border-top:1px solid #dbe7e4; padding-top:8px; margin-top:6px; }
 .rank-panel p { font-size:.8rem; color:#425954; }
+#sort-note { margin-top:8px; }
+.movement-summary { margin:4px 0; }
+.discovery-value { background:#f0f5f4; min-width:160px; }
 .chart-scroll { overflow-x:auto; }
 .chart-scroll svg { display:block; width:100%; min-width:640px; height:auto; }
 .chart-scroll svg text { font-family:Arial,sans-serif; font-size:11px; fill:#425954; }

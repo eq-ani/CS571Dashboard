@@ -1,0 +1,7004 @@
+{
+  "archive": {
+    "name": "Top Spotify Songs in 73 Countries.zip",
+    "sha256": "e048c4726c7ffb0c4e50827b459b760e98561f07202d6efb586f69fc962902ef",
+    "bytes": 169690238,
+    "members": [
+      {
+        "name": "universal_top_spotify_songs.csv",
+        "bytes": 497967212,
+        "compressed_bytes": 169690038,
+        "crc32": "9b4261b8"
+      }
+    ],
+    "csv_crc_verified": true,
+    "dataset_version": "Not recorded in this ZIP; publisher version cannot be inferred from its filename."
+  },
+  "source": {
+    "rows": 2110316,
+    "columns": [
+      "spotify_id",
+      "name",
+      "artists",
+      "daily_rank",
+      "daily_movement",
+      "weekly_movement",
+      "country",
+      "snapshot_date",
+      "popularity",
+      "is_explicit",
+      "duration_ms",
+      "album_name",
+      "album_release_date",
+      "danceability",
+      "energy",
+      "key",
+      "loudness",
+      "mode",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo",
+      "time_signature"
+    ],
+    "first_date": "2023-10-18",
+    "last_date": "2025-06-11",
+    "unique_dates": 583,
+    "distinct_tracks": 24983,
+    "nonblank_country_codes": [
+      "AE",
+      "AR",
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "BO",
+      "BR",
+      "BY",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "CR",
+      "CZ",
+      "DE",
+      "DK",
+      "DO",
+      "EC",
+      "EE",
+      "EG",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "GT",
+      "HK",
+      "HN",
+      "HU",
+      "ID",
+      "IE",
+      "IL",
+      "IN",
+      "IS",
+      "IT",
+      "JP",
+      "KR",
+      "KZ",
+      "LT",
+      "LU",
+      "LV",
+      "MA",
+      "MX",
+      "MY",
+      "NG",
+      "NI",
+      "NL",
+      "NO",
+      "NZ",
+      "PA",
+      "PE",
+      "PH",
+      "PK",
+      "PL",
+      "PT",
+      "PY",
+      "RO",
+      "SA",
+      "SE",
+      "SG",
+      "SK",
+      "SV",
+      "TH",
+      "TR",
+      "TW",
+      "UA",
+      "US",
+      "UY",
+      "VE",
+      "VN",
+      "ZA"
+    ],
+    "blank_country_rows": 28908,
+    "blank_country_meaning": "Unlabeled in the CSV; not assigned to a country by this audit.",
+    "missing_values": {
+      "spotify_id": 0,
+      "name": 30,
+      "artists": 29,
+      "daily_rank": 0,
+      "daily_movement": 0,
+      "weekly_movement": 0,
+      "country": 28908,
+      "snapshot_date": 0,
+      "popularity": 0,
+      "is_explicit": 0,
+      "duration_ms": 0,
+      "album_name": 822,
+      "album_release_date": 659,
+      "danceability": 0,
+      "energy": 0,
+      "key": 0,
+      "loudness": 0,
+      "mode": 0,
+      "speechiness": 0,
+      "acousticness": 0,
+      "instrumentalness": 0,
+      "liveness": 0,
+      "valence": 0,
+      "tempo": 0,
+      "time_signature": 0
+    },
+    "numeric_ranges": {
+      "daily_rank": {
+        "min": 1.0,
+        "max": 50.0,
+        "nonempty": 2110316
+      },
+      "daily_movement": {
+        "min": -49.0,
+        "max": 49.0,
+        "nonempty": 2110316
+      },
+      "weekly_movement": {
+        "min": -49.0,
+        "max": 49.0,
+        "nonempty": 2110316
+      },
+      "popularity": {
+        "min": 0.0,
+        "max": 100.0,
+        "nonempty": 2110316
+      },
+      "duration_ms": {
+        "min": 0.0,
+        "max": 1296000.0,
+        "nonempty": 2110316
+      },
+      "danceability": {
+        "min": 0.0,
+        "max": 0.988,
+        "nonempty": 2110316
+      },
+      "energy": {
+        "min": 2.01e-05,
+        "max": 0.998,
+        "nonempty": 2110316
+      },
+      "key": {
+        "min": 0.0,
+        "max": 11.0,
+        "nonempty": 2110316
+      },
+      "loudness": {
+        "min": -54.341,
+        "max": 3.233,
+        "nonempty": 2110316
+      },
+      "mode": {
+        "min": 0.0,
+        "max": 1.0,
+        "nonempty": 2110316
+      },
+      "speechiness": {
+        "min": 0.0,
+        "max": 0.957,
+        "nonempty": 2110316
+      },
+      "acousticness": {
+        "min": 3.45e-06,
+        "max": 0.996,
+        "nonempty": 2110316
+      },
+      "instrumentalness": {
+        "min": 0.0,
+        "max": 0.995,
+        "nonempty": 2110316
+      },
+      "liveness": {
+        "min": 0.0139,
+        "max": 0.983,
+        "nonempty": 2110316
+      },
+      "valence": {
+        "min": 0.0,
+        "max": 0.992,
+        "nonempty": 2110316
+      },
+      "tempo": {
+        "min": 0.0,
+        "max": 236.089,
+        "nonempty": 2110316
+      },
+      "time_signature": {
+        "min": 0.0,
+        "max": 5.0,
+        "nonempty": 2110316
+      }
+    },
+    "invalid_values": {},
+    "years": [
+      {
+        "year": "2023",
+        "rows": 273275,
+        "tracks": 5354,
+        "dates": 75
+      },
+      {
+        "year": "2024",
+        "rows": 1282230,
+        "tracks": 16371,
+        "dates": 354
+      },
+      {
+        "year": "2025",
+        "rows": 554811,
+        "tracks": 9313,
+        "dates": 154
+      }
+    ],
+    "markets": [
+      {
+        "country": "",
+        "rows": 28908,
+        "tracks": 896,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "AE",
+        "rows": 28866,
+        "tracks": 828,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "AR",
+        "rows": 29156,
+        "tracks": 503,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "AT",
+        "rows": 29024,
+        "tracks": 1184,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "AU",
+        "rows": 28965,
+        "tracks": 663,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "BE",
+        "rows": 29151,
+        "tracks": 787,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "BG",
+        "rows": 28913,
+        "tracks": 906,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "BO",
+        "rows": 29156,
+        "tracks": 408,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "BR",
+        "rows": 29157,
+        "tracks": 781,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "BY",
+        "rows": 29109,
+        "tracks": 772,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CA",
+        "rows": 28919,
+        "tracks": 966,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CH",
+        "rows": 28970,
+        "tracks": 1216,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CL",
+        "rows": 29105,
+        "tracks": 599,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CO",
+        "rows": 28914,
+        "tracks": 636,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CR",
+        "rows": 29161,
+        "tracks": 644,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "CZ",
+        "rows": 29161,
+        "tracks": 845,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "DE",
+        "rows": 29019,
+        "tracks": 1416,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "DK",
+        "rows": 28961,
+        "tracks": 889,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "DO",
+        "rows": 29176,
+        "tracks": 873,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "EC",
+        "rows": 28912,
+        "tracks": 520,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "EE",
+        "rows": 29023,
+        "tracks": 1203,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "EG",
+        "rows": 29161,
+        "tracks": 395,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "ES",
+        "rows": 29005,
+        "tracks": 702,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "FI",
+        "rows": 29160,
+        "tracks": 1129,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "FR",
+        "rows": 29159,
+        "tracks": 903,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "GB",
+        "rows": 20919,
+        "tracks": 861,
+        "first_date": "2023-10-18",
+        "last_date": "2025-04-12"
+      },
+      {
+        "country": "GR",
+        "rows": 29122,
+        "tracks": 904,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "GT",
+        "rows": 29158,
+        "tracks": 444,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "HK",
+        "rows": 29112,
+        "tracks": 593,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "HN",
+        "rows": 29162,
+        "tracks": 577,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "HU",
+        "rows": 29163,
+        "tracks": 696,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "ID",
+        "rows": 29156,
+        "tracks": 262,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "IE",
+        "rows": 28981,
+        "tracks": 832,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "IL",
+        "rows": 29116,
+        "tracks": 519,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "IN",
+        "rows": 28906,
+        "tracks": 445,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "IS",
+        "rows": 28922,
+        "tracks": 1229,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "IT",
+        "rows": 29174,
+        "tracks": 1141,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "JP",
+        "rows": 29155,
+        "tracks": 319,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "KR",
+        "rows": 29113,
+        "tracks": 631,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "KZ",
+        "rows": 29161,
+        "tracks": 452,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "LT",
+        "rows": 28973,
+        "tracks": 871,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "LU",
+        "rows": 28315,
+        "tracks": 1358,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "LV",
+        "rows": 28934,
+        "tracks": 1145,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "MA",
+        "rows": 28907,
+        "tracks": 613,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "MX",
+        "rows": 29106,
+        "tracks": 495,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "MY",
+        "rows": 29157,
+        "tracks": 537,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "NG",
+        "rows": 29060,
+        "tracks": 756,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "NI",
+        "rows": 29170,
+        "tracks": 596,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "NL",
+        "rows": 28915,
+        "tracks": 857,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "NO",
+        "rows": 28964,
+        "tracks": 1013,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "NZ",
+        "rows": 28966,
+        "tracks": 685,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PA",
+        "rows": 29158,
+        "tracks": 755,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PE",
+        "rows": 29056,
+        "tracks": 441,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PH",
+        "rows": 29154,
+        "tracks": 372,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PK",
+        "rows": 29159,
+        "tracks": 416,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PL",
+        "rows": 29164,
+        "tracks": 1026,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PT",
+        "rows": 29159,
+        "tracks": 807,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "PY",
+        "rows": 28953,
+        "tracks": 371,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "RO",
+        "rows": 29068,
+        "tracks": 874,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "SA",
+        "rows": 28970,
+        "tracks": 726,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "SE",
+        "rows": 29014,
+        "tracks": 1042,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "SG",
+        "rows": 29111,
+        "tracks": 818,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "SK",
+        "rows": 29124,
+        "tracks": 944,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "SV",
+        "rows": 29162,
+        "tracks": 574,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "TH",
+        "rows": 29161,
+        "tracks": 521,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "TR",
+        "rows": 29111,
+        "tracks": 526,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "TW",
+        "rows": 29157,
+        "tracks": 625,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "UA",
+        "rows": 28814,
+        "tracks": 710,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "US",
+        "rows": 28819,
+        "tracks": 1060,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "UY",
+        "rows": 28403,
+        "tracks": 424,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "VE",
+        "rows": 28263,
+        "tracks": 769,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "VN",
+        "rows": 28406,
+        "tracks": 451,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      },
+      {
+        "country": "ZA",
+        "rows": 28932,
+        "tracks": 909,
+        "first_date": "2023-10-18",
+        "last_date": "2025-06-11"
+      }
+    ],
+    "duplicate_summary": {
+      "exact_rows": {
+        "groups": 0,
+        "extra_rows": 0
+      },
+      "repeated_observations": {
+        "groups": 0,
+        "extra_rows": 0
+      },
+      "track_day_keys": {
+        "groups": 0,
+        "extra_rows": 0
+      },
+      "rank_slots": {
+        "groups": 3686,
+        "extra_rows": 3686
+      }
+    },
+    "conflicts": {
+      "track_with_multiple_ranks": {
+        "count": 0,
+        "examples": []
+      },
+      "rank_with_multiple_tracks": {
+        "count": 3686,
+        "examples": [
+          {
+            "day": "2023-10-27",
+            "country": "",
+            "rank": 49,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "",
+            "rank": 50,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AE",
+            "rank": 36,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AE",
+            "rank": 47,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AE",
+            "rank": 50,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AT",
+            "rank": 45,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AT",
+            "rank": 46,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AT",
+            "rank": 47,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AU",
+            "rank": 49,
+            "tracks": 2
+          },
+          {
+            "day": "2023-10-27",
+            "country": "AU",
+            "rank": 50,
+            "tracks": 2
+          }
+        ]
+      }
+    },
+    "incomplete_or_ambiguous_charts": {
+      "count": 461,
+      "examples": [
+        {
+          "day": "2023-10-18",
+          "country": "LU",
+          "rows": 41,
+          "tracks": 41,
+          "ranks": 41,
+          "min_rank": 1,
+          "max_rank": 41
+        },
+        {
+          "day": "2023-10-19",
+          "country": "LU",
+          "rows": 41,
+          "tracks": 41,
+          "ranks": 41,
+          "min_rank": 1,
+          "max_rank": 41
+        },
+        {
+          "day": "2023-10-20",
+          "country": "LU",
+          "rows": 42,
+          "tracks": 42,
+          "ranks": 42,
+          "min_rank": 1,
+          "max_rank": 42
+        },
+        {
+          "day": "2023-10-21",
+          "country": "LU",
+          "rows": 45,
+          "tracks": 45,
+          "ranks": 45,
+          "min_rank": 1,
+          "max_rank": 45
+        },
+        {
+          "day": "2023-10-23",
+          "country": "LU",
+          "rows": 27,
+          "tracks": 27,
+          "ranks": 27,
+          "min_rank": 1,
+          "max_rank": 27
+        },
+        {
+          "day": "2023-10-24",
+          "country": "LU",
+          "rows": 27,
+          "tracks": 27,
+          "ranks": 27,
+          "min_rank": 1,
+          "max_rank": 27
+        },
+        {
+          "day": "2023-10-25",
+          "country": "LU",
+          "rows": 40,
+          "tracks": 40,
+          "ranks": 40,
+          "min_rank": 1,
+          "max_rank": 40
+        },
+        {
+          "day": "2023-10-26",
+          "country": "LU",
+          "rows": 44,
+          "tracks": 44,
+          "ranks": 44,
+          "min_rank": 1,
+          "max_rank": 44
+        },
+        {
+          "day": "2023-10-27",
+          "country": "",
+          "rows": 52,
+          "tracks": 52,
+          "ranks": 50,
+          "min_rank": 1,
+          "max_rank": 50
+        },
+        {
+          "day": "2023-10-27",
+          "country": "AE",
+          "rows": 53,
+          "tracks": 53,
+          "ranks": 50,
+          "min_rank": 1,
+          "max_rank": 50
+        }
+      ]
+    },
+    "dates_with_no_rows_any_market_2024": [
+      {
+        "from": "2024-03-15",
+        "through": "2024-03-15",
+        "days": 1
+      },
+      {
+        "from": "2024-03-17",
+        "through": "2024-03-17",
+        "days": 1
+      },
+      {
+        "from": "2024-11-28",
+        "through": "2024-12-05",
+        "days": 8
+      },
+      {
+        "from": "2024-12-07",
+        "through": "2024-12-08",
+        "days": 2
+      }
+    ],
+    "coverage_2024": [
+      {
+        "country": "",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 4,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 48
+          },
+          {
+            "day": "2024-03-16",
+            "country": "",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-24",
+            "country": "",
+            "rows": 47,
+            "tracks": 47,
+            "ranks": 47,
+            "min_rank": 1,
+            "max_rank": 47
+          }
+        ]
+      },
+      {
+        "country": "AE",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-24",
+            "days": 5
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "AE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "AE",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "AE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "AR",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "AR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "AR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "AR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "AT",
+        "calendar_days": 366,
+        "days_with_rows": 351,
+        "complete_charts": 348,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 15,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "AT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "AT",
+            "rows": 58,
+            "tracks": 58,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "AT",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "AU",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "AU",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "AU",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "AU",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "BE",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "BE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "BE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "BE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "BG",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "BG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "BG",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "BG",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "BO",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "BO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "BO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "BO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "BR",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "BR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "BR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "BR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "BY",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "BY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "BY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "BY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CA",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CA",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CH",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CH",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CH",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CH",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CL",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-20",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CL",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CL",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CL",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CO",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-24",
+            "days": 5
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CO",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CO",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 48,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CO",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CR",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CR",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CR",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "CZ",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "CZ",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "CZ",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "CZ",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "DE",
+        "calendar_days": 366,
+        "days_with_rows": 351,
+        "complete_charts": 348,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 15,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "DE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "DE",
+            "rows": 60,
+            "tracks": 60,
+            "ranks": 49,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "DE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "DK",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "DK",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 47
+          },
+          {
+            "day": "2024-03-16",
+            "country": "DK",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "DK",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "DO",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "DO",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "DO",
+            "rows": 59,
+            "tracks": 59,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "DO",
+            "rows": 57,
+            "tracks": 57,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "EC",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-24",
+            "days": 5
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "EC",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "EC",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "EC",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "EE",
+        "calendar_days": 366,
+        "days_with_rows": 351,
+        "complete_charts": 348,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 15,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "EE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "EE",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "EE",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "EG",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "EG",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "EG",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "EG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "ES",
+        "calendar_days": 366,
+        "days_with_rows": 351,
+        "complete_charts": 348,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 15,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "ES",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "ES",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "ES",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "FI",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "FI",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "FI",
+            "rows": 57,
+            "tracks": 57,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "FI",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "FR",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "FR",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "FR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "FR",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "GB",
+        "calendar_days": 366,
+        "days_with_rows": 334,
+        "complete_charts": 331,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 32,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-10-15",
+            "through": "2024-10-15",
+            "days": 1
+          },
+          {
+            "from": "2024-10-22",
+            "through": "2024-10-22",
+            "days": 1
+          },
+          {
+            "from": "2024-10-29",
+            "through": "2024-10-29",
+            "days": 1
+          },
+          {
+            "from": "2024-11-03",
+            "through": "2024-11-03",
+            "days": 1
+          },
+          {
+            "from": "2024-11-08",
+            "through": "2024-11-08",
+            "days": 1
+          },
+          {
+            "from": "2024-11-11",
+            "through": "2024-11-13",
+            "days": 3
+          },
+          {
+            "from": "2024-11-15",
+            "through": "2024-11-18",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          },
+          {
+            "from": "2024-12-28",
+            "through": "2024-12-31",
+            "days": 4
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "GB",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "GB",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "GB",
+            "rows": 57,
+            "tracks": 57,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "GR",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-21",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "GR",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "GR",
+            "rows": 62,
+            "tracks": 62,
+            "ranks": 47,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "GR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "GT",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "GT",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "GT",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "GT",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "HK",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "HK",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "HK",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "HK",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "HN",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "HN",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "HN",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "HN",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "HU",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "HU",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "HU",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "HU",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "ID",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "ID",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "ID",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "ID",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 48
+          }
+        ]
+      },
+      {
+        "country": "IE",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "IE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "IE",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "IE",
+            "rows": 67,
+            "tracks": 67,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "IL",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-21",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "IL",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "IL",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "IL",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "IN",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-24",
+            "days": 5
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "IN",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "IN",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "IN",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "IS",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "IS",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "IS",
+            "rows": 59,
+            "tracks": 59,
+            "ranks": 46,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "IS",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "IT",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "IT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "IT",
+            "rows": 67,
+            "tracks": 67,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "IT",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "JP",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "JP",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "JP",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 46,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "JP",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "KR",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-22",
+            "through": "2024-04-22",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "KR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "KR",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "KR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "KZ",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "KZ",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "KZ",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "KZ",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "LT",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "LT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "LT",
+            "rows": 56,
+            "tracks": 56,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "LT",
+            "rows": 56,
+            "tracks": 56,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "LU",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 318,
+        "incomplete_or_ambiguous_charts": 31,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-10-11",
+            "through": "2024-10-11",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-01-03",
+            "country": "LU",
+            "rows": 32,
+            "tracks": 32,
+            "ranks": 32,
+            "min_rank": 1,
+            "max_rank": 32
+          },
+          {
+            "day": "2024-01-04",
+            "country": "LU",
+            "rows": 43,
+            "tracks": 43,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 43
+          },
+          {
+            "day": "2024-01-05",
+            "country": "LU",
+            "rows": 47,
+            "tracks": 47,
+            "ranks": 47,
+            "min_rank": 1,
+            "max_rank": 47
+          },
+          {
+            "day": "2024-01-06",
+            "country": "LU",
+            "rows": 47,
+            "tracks": 47,
+            "ranks": 47,
+            "min_rank": 1,
+            "max_rank": 47
+          },
+          {
+            "day": "2024-01-08",
+            "country": "LU",
+            "rows": 48,
+            "tracks": 48,
+            "ranks": 48,
+            "min_rank": 1,
+            "max_rank": 48
+          }
+        ]
+      },
+      {
+        "country": "LV",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-09-19",
+            "through": "2024-09-19",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "LV",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "LV",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "LV",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "MA",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-10-08",
+            "through": "2024-10-09",
+            "days": 2
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "MA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "MA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 46,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "MA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "MX",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-10-26",
+            "through": "2024-10-26",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "MX",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "MX",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "MX",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "MY",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "MY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "MY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "MY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "NG",
+        "calendar_days": 366,
+        "days_with_rows": 352,
+        "complete_charts": 349,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 14,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-22",
+            "days": 2
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "NG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "NG",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 47,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "NG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "NI",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "NI",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "NI",
+            "rows": 59,
+            "tracks": 59,
+            "ranks": 46,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "NI",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "NL",
+        "calendar_days": 366,
+        "days_with_rows": 349,
+        "complete_charts": 346,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 17,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-20",
+            "days": 1
+          },
+          {
+            "from": "2024-04-22",
+            "through": "2024-04-24",
+            "days": 3
+          },
+          {
+            "from": "2024-10-29",
+            "through": "2024-10-29",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "NL",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "NL",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "NL",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "NO",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "NO",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "NO",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 46,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "NO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "NZ",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "NZ",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "NZ",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "NZ",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PA",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 45,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PE",
+        "calendar_days": 366,
+        "days_with_rows": 352,
+        "complete_charts": 349,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 14,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-21",
+            "days": 2
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PH",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PH",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PH",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PH",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PK",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PK",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PK",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PK",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PL",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PL",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PL",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PL",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PT",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PT",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PT",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "PY",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-23",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "PY",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "PY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "PY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "RO",
+        "calendar_days": 366,
+        "days_with_rows": 352,
+        "complete_charts": 349,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 14,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-22",
+            "days": 2
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "RO",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "RO",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "RO",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "SA",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "SA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "SA",
+            "rows": 57,
+            "tracks": 57,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "SA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "SE",
+        "calendar_days": 366,
+        "days_with_rows": 351,
+        "complete_charts": 348,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 15,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-23",
+            "days": 3
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "SE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "SE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "SE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "SG",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-22",
+            "through": "2024-04-22",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "SG",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "SG",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "SG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 36,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "SK",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-22",
+            "through": "2024-04-22",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "SK",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "SK",
+            "rows": 59,
+            "tracks": 59,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "SK",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "SV",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "SV",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "SV",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "SV",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "TH",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "TH",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "TH",
+            "rows": 55,
+            "tracks": 55,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "TH",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "TR",
+        "calendar_days": 366,
+        "days_with_rows": 353,
+        "complete_charts": 350,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 13,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-07-08",
+            "through": "2024-07-08",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "TR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "TR",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "TR",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "TW",
+        "calendar_days": 366,
+        "days_with_rows": 354,
+        "complete_charts": 351,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 12,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "TW",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "TW",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "TW",
+            "rows": 50,
+            "tracks": 50,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 48
+          }
+        ]
+      },
+      {
+        "country": "UA",
+        "calendar_days": 366,
+        "days_with_rows": 347,
+        "complete_charts": 344,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 19,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-11-03",
+            "through": "2024-11-03",
+            "days": 1
+          },
+          {
+            "from": "2024-11-12",
+            "through": "2024-11-13",
+            "days": 2
+          },
+          {
+            "from": "2024-11-15",
+            "through": "2024-11-18",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "UA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 41,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "UA",
+            "rows": 56,
+            "tracks": 56,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "UA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 49
+          }
+        ]
+      },
+      {
+        "country": "US",
+        "calendar_days": 366,
+        "days_with_rows": 348,
+        "complete_charts": 345,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 18,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-17",
+            "through": "2024-11-18",
+            "days": 2
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "US",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 42,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "US",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "US",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "UY",
+        "calendar_days": 366,
+        "days_with_rows": 339,
+        "complete_charts": 336,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 27,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-23",
+            "days": 4
+          },
+          {
+            "from": "2024-11-03",
+            "through": "2024-11-04",
+            "days": 2
+          },
+          {
+            "from": "2024-11-08",
+            "through": "2024-11-09",
+            "days": 2
+          },
+          {
+            "from": "2024-11-11",
+            "through": "2024-11-13",
+            "days": 3
+          },
+          {
+            "from": "2024-11-15",
+            "through": "2024-11-18",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "UY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 38,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "UY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 48
+          },
+          {
+            "day": "2024-03-18",
+            "country": "UY",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 40,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "VE",
+        "calendar_days": 366,
+        "days_with_rows": 336,
+        "complete_charts": 333,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 30,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-20",
+            "through": "2024-04-24",
+            "days": 5
+          },
+          {
+            "from": "2024-10-20",
+            "through": "2024-10-20",
+            "days": 1
+          },
+          {
+            "from": "2024-10-24",
+            "through": "2024-10-24",
+            "days": 1
+          },
+          {
+            "from": "2024-11-03",
+            "through": "2024-11-04",
+            "days": 2
+          },
+          {
+            "from": "2024-11-08",
+            "through": "2024-11-09",
+            "days": 2
+          },
+          {
+            "from": "2024-11-11",
+            "through": "2024-11-13",
+            "days": 3
+          },
+          {
+            "from": "2024-11-15",
+            "through": "2024-11-18",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "VE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "VE",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-18",
+            "country": "VE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "VN",
+        "calendar_days": 366,
+        "days_with_rows": 339,
+        "complete_charts": 336,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 27,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-10-20",
+            "through": "2024-10-20",
+            "days": 1
+          },
+          {
+            "from": "2024-10-24",
+            "through": "2024-10-24",
+            "days": 1
+          },
+          {
+            "from": "2024-10-27",
+            "through": "2024-10-27",
+            "days": 1
+          },
+          {
+            "from": "2024-10-30",
+            "through": "2024-10-30",
+            "days": 1
+          },
+          {
+            "from": "2024-11-03",
+            "through": "2024-11-04",
+            "days": 2
+          },
+          {
+            "from": "2024-11-08",
+            "through": "2024-11-09",
+            "days": 2
+          },
+          {
+            "from": "2024-11-11",
+            "through": "2024-11-13",
+            "days": 3
+          },
+          {
+            "from": "2024-11-15",
+            "through": "2024-11-18",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "VN",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 35,
+            "min_rank": 1,
+            "max_rank": 49
+          },
+          {
+            "day": "2024-03-16",
+            "country": "VN",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "VN",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 37,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      },
+      {
+        "country": "ZA",
+        "calendar_days": 366,
+        "days_with_rows": 350,
+        "complete_charts": 347,
+        "incomplete_or_ambiguous_charts": 3,
+        "absent_days": 16,
+        "absent_intervals": [
+          {
+            "from": "2024-03-15",
+            "through": "2024-03-15",
+            "days": 1
+          },
+          {
+            "from": "2024-03-17",
+            "through": "2024-03-17",
+            "days": 1
+          },
+          {
+            "from": "2024-04-21",
+            "through": "2024-04-24",
+            "days": 4
+          },
+          {
+            "from": "2024-11-28",
+            "through": "2024-12-05",
+            "days": 8
+          },
+          {
+            "from": "2024-12-07",
+            "through": "2024-12-08",
+            "days": 2
+          }
+        ],
+        "incomplete_chart_examples": [
+          {
+            "day": "2024-03-14",
+            "country": "ZA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 39,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-16",
+            "country": "ZA",
+            "rows": 57,
+            "tracks": 57,
+            "ranks": 43,
+            "min_rank": 1,
+            "max_rank": 50
+          },
+          {
+            "day": "2024-03-18",
+            "country": "ZA",
+            "rows": 59,
+            "tracks": 59,
+            "ranks": 44,
+            "min_rank": 1,
+            "max_rank": 50
+          }
+        ]
+      }
+    ],
+    "genre_fields": []
+  },
+  "reconciliation": {
+    "key": [
+      "snapshot_date",
+      "country",
+      "spotify_id",
+      "daily_rank"
+    ],
+    "bundled_structure_issues": [],
+    "months": [
+      {
+        "file": "january-2025.json",
+        "from": "2025-01-01",
+        "through": "2025-01-31",
+        "tracks": 3637,
+        "observations": 110039,
+        "sha256": "4076069b66624e485324bab76ce8a43aaf59fc35e94b54dbd9d5e914253bf2ae",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 0,
+          "examples": []
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 110039,
+        "ambiguous_source_charts": [],
+        "ambiguous_charts_appearing_complete_in_bundle": [],
+        "omitted_source_record_details": []
+      },
+      {
+        "file": "february-2025.json",
+        "from": "2025-02-01",
+        "through": "2025-02-28",
+        "tracks": 3359,
+        "observations": 99536,
+        "sha256": "2495625616924f6b7b4bea1b876a81e1a4a267ab8a86b9d30abf726a358a410a",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 0,
+          "examples": []
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 99536,
+        "ambiguous_source_charts": [],
+        "ambiguous_charts_appearing_complete_in_bundle": [],
+        "omitted_source_record_details": []
+      },
+      {
+        "file": "march-2025.json",
+        "from": "2025-03-01",
+        "through": "2025-03-31",
+        "tracks": 3674,
+        "observations": 110284,
+        "sha256": "afc2b46904e394242e1bbac4b869465965e4e124d7120a99633f28ba90c20550",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 0,
+          "examples": []
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 110284,
+        "ambiguous_source_charts": [],
+        "ambiguous_charts_appearing_complete_in_bundle": [],
+        "omitted_source_record_details": []
+      },
+      {
+        "file": "april-2025.json",
+        "from": "2025-04-01",
+        "through": "2025-04-30",
+        "tracks": 3480,
+        "observations": 78120,
+        "sha256": "9f57cbef60594360cb81227cd26d9eb6cd52a5449e701c4b609d7d5829309d2e",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 41,
+          "examples": [
+            {
+              "line": 154757,
+              "day": "2025-04-30",
+              "country": "AR",
+              "track": "0iwmZVScrpLcbbfHbdJGT0",
+              "rank": 24
+            },
+            {
+              "line": 154717,
+              "day": "2025-04-30",
+              "country": "AT",
+              "track": "5yJaXWIErrrsjQ3J0eR5aK",
+              "rank": 35
+            },
+            {
+              "line": 154629,
+              "day": "2025-04-30",
+              "country": "BE",
+              "track": "1mea3bSkSGXuIRvnydlB5b",
+              "rank": 48
+            },
+            {
+              "line": 154573,
+              "day": "2025-04-30",
+              "country": "BG",
+              "track": "41UkIdTKgZoJu2UUqdvSbL",
+              "rank": 43
+            },
+            {
+              "line": 154501,
+              "day": "2025-04-30",
+              "country": "BO",
+              "track": "3Btqti3QpzZZr6uz5mlNzz",
+              "rank": 22
+            },
+            {
+              "line": 154375,
+              "day": "2025-04-30",
+              "country": "CA",
+              "track": "1CS7Sd1u5tWkstBhpssyjP",
+              "rank": 47
+            },
+            {
+              "line": 154362,
+              "day": "2025-04-30",
+              "country": "CA",
+              "track": "76JKIsdKrAfWUMjaA0u7v5",
+              "rank": 35
+            },
+            {
+              "line": 154314,
+              "day": "2025-04-30",
+              "country": "CH",
+              "track": "1mea3bSkSGXuIRvnydlB5b",
+              "rank": 39
+            },
+            {
+              "line": 154325,
+              "day": "2025-04-30",
+              "country": "CH",
+              "track": "5E4jBLx4P0UBji68bBThSw",
+              "rank": 49
+            },
+            {
+              "line": 154303,
+              "day": "2025-04-30",
+              "country": "CH",
+              "track": "5yJaXWIErrrsjQ3J0eR5aK",
+              "rank": 29
+            }
+          ]
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 78161,
+        "ambiguous_source_charts": [
+          {
+            "day": "2025-04-30",
+            "country": "AR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "AT",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "CA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "CH",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "DK",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "DO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "EC",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "EE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "FR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "IE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "JP",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "KZ",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "LT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "LU",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "MA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "MY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "NO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "NZ",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "SA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "TR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "TW",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "US",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "ZA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          }
+        ],
+        "ambiguous_charts_appearing_complete_in_bundle": [
+          {
+            "day": "2025-04-30",
+            "country": "AR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "AT",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BG",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "BO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "CA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "CH",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "DK",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "DO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "EC",
+            "rows": 54,
+            "tracks": 54,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "EE",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "FR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "IE",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "JP",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "KZ",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "LT",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "LU",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "MA",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "MY",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "NO",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "NZ",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "SA",
+            "rows": 53,
+            "tracks": 53,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "TR",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "TW",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "US",
+            "rows": 51,
+            "tracks": 51,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          },
+          {
+            "day": "2025-04-30",
+            "country": "ZA",
+            "rows": 52,
+            "tracks": 52,
+            "ranks": 50,
+            "min_rank": 1,
+            "max_rank": 50,
+            "bundled_rows": 50,
+            "bundled_unique_ranks": 50
+          }
+        ],
+        "omitted_source_record_details": [
+          {
+            "line": 154757,
+            "day": "2025-04-30",
+            "country": "AR",
+            "track": "0iwmZVScrpLcbbfHbdJGT0",
+            "rank": 24,
+            "name": "Como Eran Las Cosas",
+            "artist": "Babasonicos",
+            "retained_track": "61qPUnazSdkvua4wgA4L8C",
+            "retained_name": "Como Eran Las Cosas",
+            "retained_artist": "Babasonicos"
+          },
+          {
+            "line": 154717,
+            "day": "2025-04-30",
+            "country": "AT",
+            "track": "5yJaXWIErrrsjQ3J0eR5aK",
+            "rank": 35,
+            "name": "The Night We Met",
+            "artist": "Lord Huron",
+            "retained_track": "3hRV0jL3vUpRrcy398teAU",
+            "retained_name": "The Night We Met",
+            "retained_artist": "Lord Huron"
+          },
+          {
+            "line": 154629,
+            "day": "2025-04-30",
+            "country": "BE",
+            "track": "1mea3bSkSGXuIRvnydlB5b",
+            "rank": 48,
+            "name": "Viva La Vida",
+            "artist": "Coldplay",
+            "retained_track": "3Fcfwhm8oRrBvBZ8KGhtea",
+            "retained_name": "Viva La Vida",
+            "retained_artist": "Coldplay"
+          },
+          {
+            "line": 154573,
+            "day": "2025-04-30",
+            "country": "BG",
+            "track": "41UkIdTKgZoJu2UUqdvSbL",
+            "rank": 43,
+            "name": "Vidimo Dovolni",
+            "artist": "Krisko, Maria Ilieva",
+            "retained_track": "3AwhGBVvv4Jwf3gabCodXA",
+            "retained_name": "Vidimo Dovolni",
+            "retained_artist": "Maria Ilieva, Krisko"
+          },
+          {
+            "line": 154501,
+            "day": "2025-04-30",
+            "country": "BO",
+            "track": "3Btqti3QpzZZr6uz5mlNzz",
+            "rank": 22,
+            "name": "Es un Secreto",
+            "artist": "Plan B",
+            "retained_track": "3KZCP2StVGdWkOKyRZNWA4",
+            "retained_name": "Es un Secreto",
+            "retained_artist": "Plan B"
+          },
+          {
+            "line": 154362,
+            "day": "2025-04-30",
+            "country": "CA",
+            "track": "76JKIsdKrAfWUMjaA0u7v5",
+            "rank": 35,
+            "name": "Too Sweet",
+            "artist": "Hozier",
+            "retained_track": "19XpFsce28aByvCC4g89tJ",
+            "retained_name": "Too Sweet",
+            "retained_artist": "Hozier"
+          },
+          {
+            "line": 154375,
+            "day": "2025-04-30",
+            "country": "CA",
+            "track": "1CS7Sd1u5tWkstBhpssyjP",
+            "rank": 47,
+            "name": "Take Me to Church",
+            "artist": "Hozier",
+            "retained_track": "3dYD57lRAUcMHufyqn9GcI",
+            "retained_name": "Take Me To Church",
+            "retained_artist": "Hozier"
+          },
+          {
+            "line": 154303,
+            "day": "2025-04-30",
+            "country": "CH",
+            "track": "5yJaXWIErrrsjQ3J0eR5aK",
+            "rank": 29,
+            "name": "The Night We Met",
+            "artist": "Lord Huron",
+            "retained_track": "3hRV0jL3vUpRrcy398teAU",
+            "retained_name": "The Night We Met",
+            "retained_artist": "Lord Huron"
+          },
+          {
+            "line": 154314,
+            "day": "2025-04-30",
+            "country": "CH",
+            "track": "1mea3bSkSGXuIRvnydlB5b",
+            "rank": 39,
+            "name": "Viva La Vida",
+            "artist": "Coldplay",
+            "retained_track": "3Fcfwhm8oRrBvBZ8KGhtea",
+            "retained_name": "Viva La Vida",
+            "retained_artist": "Coldplay"
+          },
+          {
+            "line": 154325,
+            "day": "2025-04-30",
+            "country": "CH",
+            "track": "5E4jBLx4P0UBji68bBThSw",
+            "rank": 49,
+            "name": "Another Love",
+            "artist": "Tom Odell",
+            "retained_track": "3JvKfv6T31zO0ini8iNItO",
+            "retained_name": "Another Love",
+            "retained_artist": "Tom Odell"
+          },
+          {
+            "line": 154004,
+            "day": "2025-04-30",
+            "country": "DK",
+            "track": "7sUvmhKZF9VVZLKXqTIp0x",
+            "rank": 31,
+            "name": "Første dag",
+            "artist": "Benjamin Hav, Ella Augusta",
+            "retained_track": "1MriMVVs0upyrXtArsWep5",
+            "retained_name": "Første dag",
+            "retained_artist": "Benjamin Hav, Ella Augusta"
+          },
+          {
+            "line": 153944,
+            "day": "2025-04-30",
+            "country": "DO",
+            "track": "63eveao20g2PIDRXVIeF7e",
+            "rank": 22,
+            "name": "MAMI",
+            "artist": "Lil Naay",
+            "retained_track": "1uZDY0h2g19vtNhzybQNn4",
+            "retained_name": "Mami",
+            "retained_artist": "Lil Naay"
+          },
+          {
+            "line": 153897,
+            "day": "2025-04-30",
+            "country": "EC",
+            "track": "54uBpRpdpMx96JAk1OyHez",
+            "rank": 29,
+            "name": "Yo No Sé Mañana",
+            "artist": "Luis Enrique",
+            "retained_track": "5jJTqI5yteOyLWoDTjiHCO",
+            "retained_name": "Yo No Se Manana - Salsa Version",
+            "retained_artist": "Luis Enrique"
+          },
+          {
+            "line": 153902,
+            "day": "2025-04-30",
+            "country": "EC",
+            "track": "3Btqti3QpzZZr6uz5mlNzz",
+            "rank": 33,
+            "name": "Es un Secreto",
+            "artist": "Plan B",
+            "retained_track": "3KZCP2StVGdWkOKyRZNWA4",
+            "retained_name": "Es un Secreto",
+            "retained_artist": "Plan B"
+          },
+          {
+            "line": 153905,
+            "day": "2025-04-30",
+            "country": "EC",
+            "track": "4XTMj7kd8DHLl0r7ghmEAr",
+            "rank": 35,
+            "name": "Caraluna",
+            "artist": "Bacilos",
+            "retained_track": "7DhYjNLksXZhbRQeheAums",
+            "retained_name": "Caraluna",
+            "retained_artist": "Bacilos"
+          },
+          {
+            "line": 153919,
+            "day": "2025-04-30",
+            "country": "EC",
+            "track": "6U9xvkN1rKzK8yLvfPC8ok",
+            "rank": 48,
+            "name": "Por un Segundo",
+            "artist": "Aventura",
+            "retained_track": "2MioxSroS0g1mi24LLfcnq",
+            "retained_name": "Por un Segundo",
+            "retained_artist": "Aventura"
+          },
+          {
+            "line": 153824,
+            "day": "2025-04-30",
+            "country": "EE",
+            "track": "4zpNfuWJA3K4d9TS4qnOIB",
+            "rank": 8,
+            "name": "Espresso Macchiato",
+            "artist": "Tommy Cash",
+            "retained_track": "3gWBWLw3J3XTy3QTo36GqJ",
+            "retained_name": "Espresso Macchiato",
+            "retained_artist": "Tommy Cash"
+          },
+          {
+            "line": 153845,
+            "day": "2025-04-30",
+            "country": "EE",
+            "track": "0rhoLQVFCojDGFyl0nsdVZ",
+            "rank": 28,
+            "name": "We Are The People",
+            "artist": "Empire Of The Sun",
+            "retained_track": "3zEN0ii6s4DHHBpnTp3RP7",
+            "retained_name": "We Are The People",
+            "retained_artist": "Empire Of The Sun"
+          },
+          {
+            "line": 153625,
+            "day": "2025-04-30",
+            "country": "FR",
+            "track": "6Q0bFWjAn2WFKML1FCdmZF",
+            "rank": 10,
+            "name": "Feel Good",
+            "artist": "Charlotte Cardin",
+            "retained_track": "6PcVlezWXunO2Bh78iEq0W",
+            "retained_name": "Feel Good",
+            "retained_artist": "Charlotte Cardin"
+          },
+          {
+            "line": 153301,
+            "day": "2025-04-30",
+            "country": "IE",
+            "track": "76JKIsdKrAfWUMjaA0u7v5",
+            "rank": 37,
+            "name": "Too Sweet",
+            "artist": "Hozier",
+            "retained_track": "19XpFsce28aByvCC4g89tJ",
+            "retained_name": "Too Sweet",
+            "retained_artist": "Hozier"
+          },
+          {
+            "line": 153015,
+            "day": "2025-04-30",
+            "country": "JP",
+            "track": "6FhWelfRDMFZRtFUU6SIdC",
+            "rank": 4,
+            "name": "怪獣",
+            "artist": "sakanaction",
+            "retained_track": "7sMRDjjwsB7wQEBOkdfg0i",
+            "retained_name": "Kaiju",
+            "retained_artist": "sakanaction"
+          },
+          {
+            "line": 153024,
+            "day": "2025-04-30",
+            "country": "JP",
+            "track": "3gQ19Wo6CbBpdHYmt2GVt0",
+            "rank": 12,
+            "name": "Kaiju no Hanauta",
+            "artist": "Vaundy",
+            "retained_track": "7dTW21YAJxnAOiUh7Rtu9S",
+            "retained_name": "怪獣の花唄",
+            "retained_artist": "Vaundy"
+          },
+          {
+            "line": 153062,
+            "day": "2025-04-30",
+            "country": "JP",
+            "track": "00WTRpkXPTms4ah74VurQi",
+            "rank": 49,
+            "name": "masshiro (pure white)",
+            "artist": "Fujii Kaze",
+            "retained_track": "3GiADMmI5jfkhF2o4a2G8N",
+            "retained_name": "真っ白",
+            "retained_artist": "Fujii Kaze"
+          },
+          {
+            "line": 152944,
+            "day": "2025-04-30",
+            "country": "KZ",
+            "track": "0cQVqPuHQP4KEwc7ZUQmj6",
+            "rank": 34,
+            "name": "Sweater Weather",
+            "artist": "The Neighbourhood",
+            "retained_track": "2QjOHCTQ1Jl3zawyYOpxh6",
+            "retained_name": "Sweater Weather",
+            "retained_artist": "The Neighbourhood"
+          },
+          {
+            "line": 152873,
+            "day": "2025-04-30",
+            "country": "LT",
+            "track": "3zEN0ii6s4DHHBpnTp3RP7",
+            "rank": 15,
+            "name": "We Are The People",
+            "artist": "Empire Of The Sun",
+            "retained_track": "0rhoLQVFCojDGFyl0nsdVZ",
+            "retained_name": "We Are The People",
+            "retained_artist": "Empire Of The Sun"
+          },
+          {
+            "line": 152879,
+            "day": "2025-04-30",
+            "country": "LT",
+            "track": "2KufM8PiQY4i52XhRL96Fd",
+            "rank": 20,
+            "name": "Champagne Coast",
+            "artist": "Blood Orange",
+            "retained_track": "0AIpGG5dxEgnAymhdJRSZ0",
+            "retained_name": "Champagne Coast",
+            "retained_artist": "Blood Orange"
+          },
+          {
+            "line": 152847,
+            "day": "2025-04-30",
+            "country": "LU",
+            "track": "1mea3bSkSGXuIRvnydlB5b",
+            "rank": 40,
+            "name": "Viva La Vida",
+            "artist": "Coldplay",
+            "retained_track": "3Fcfwhm8oRrBvBZ8KGhtea",
+            "retained_name": "Viva La Vida",
+            "retained_artist": "Coldplay"
+          },
+          {
+            "line": 152708,
+            "day": "2025-04-30",
+            "country": "MA",
+            "track": "2yQn0Y5mODyHfCk4oxBPfr",
+            "rank": 2,
+            "name": "Mok ya mok",
+            "artist": "Benny Adam, Khadija El Warzazia",
+            "retained_track": "5JobkufjKtdGgCASCaOGCP",
+            "retained_name": "Mok ya mok",
+            "retained_artist": "Benny Adam, Khadija El Warzazia"
+          },
+          {
+            "line": 152643,
+            "day": "2025-04-30",
+            "country": "MY",
+            "track": "0dS2u2UFd88TIzDDaZDLvS",
+            "rank": 39,
+            "name": "Here With Me",
+            "artist": "d4vd",
+            "retained_track": "5LrN7yUQAzvthd4QujgPFr",
+            "retained_name": "Here With Me",
+            "retained_artist": "d4vd"
+          },
+          {
+            "line": 152652,
+            "day": "2025-04-30",
+            "country": "MY",
+            "track": "7BqBn9nzAq8spo5e7cZ0dJ",
+            "rank": 47,
+            "name": "Just the Way You Are",
+            "artist": "Bruno Mars",
+            "retained_track": "47Slg6LuqLaX0VodpSCvPt",
+            "retained_name": "Just the Way You Are",
+            "retained_artist": "Bruno Mars"
+          },
+          {
+            "line": 152429,
+            "day": "2025-04-30",
+            "country": "NO",
+            "track": "5yJaXWIErrrsjQ3J0eR5aK",
+            "rank": 26,
+            "name": "The Night We Met",
+            "artist": "Lord Huron",
+            "retained_track": "3hRV0jL3vUpRrcy398teAU",
+            "retained_name": "The Night We Met",
+            "retained_artist": "Lord Huron"
+          },
+          {
+            "line": 152380,
+            "day": "2025-04-30",
+            "country": "NZ",
+            "track": "76JKIsdKrAfWUMjaA0u7v5",
+            "rank": 28,
+            "name": "Too Sweet",
+            "artist": "Hozier",
+            "retained_track": "19XpFsce28aByvCC4g89tJ",
+            "retained_name": "Too Sweet",
+            "retained_artist": "Hozier"
+          },
+          {
+            "line": 151914,
+            "day": "2025-04-30",
+            "country": "SA",
+            "track": "6skGMlljk0s5yeBKZ7sN5n",
+            "rank": 15,
+            "name": "Impossible",
+            "artist": "James Arthur",
+            "retained_track": "5yVIlYEHZxQVLyInCdldoS",
+            "retained_name": "Impossible",
+            "retained_artist": "James Arthur"
+          },
+          {
+            "line": 151918,
+            "day": "2025-04-30",
+            "country": "SA",
+            "track": "3p4hRhMcb6ch8OLtATMaLw",
+            "rank": 18,
+            "name": "Cry",
+            "artist": "Cigarettes After Sex",
+            "retained_track": "7mDTvYD2ieE4Q28XFziMfJ",
+            "retained_name": "Cry",
+            "retained_artist": "Cigarettes After Sex"
+          },
+          {
+            "line": 151931,
+            "day": "2025-04-30",
+            "country": "SA",
+            "track": "0cQVqPuHQP4KEwc7ZUQmj6",
+            "rank": 30,
+            "name": "Sweater Weather",
+            "artist": "The Neighbourhood",
+            "retained_track": "2QjOHCTQ1Jl3zawyYOpxh6",
+            "retained_name": "Sweater Weather",
+            "retained_artist": "The Neighbourhood"
+          },
+          {
+            "line": 151606,
+            "day": "2025-04-30",
+            "country": "TR",
+            "track": "2fnTOxrBmArhS5SZSE20zM",
+            "rank": 8,
+            "name": "Ağla",
+            "artist": "Ezhel",
+            "retained_track": "6UJu0bCXSi91whMUJJOct5",
+            "retained_name": "Ağla",
+            "retained_artist": "Ezhel"
+          },
+          {
+            "line": 151584,
+            "day": "2025-04-30",
+            "country": "TW",
+            "track": "56mzU03ZesV0iRroHR2K04",
+            "rank": 38,
+            "name": "擱淺",
+            "artist": "Jay Chou",
+            "retained_track": "0cOMncRq4cmDLO4tPQnkBF",
+            "retained_name": "擱淺",
+            "retained_artist": "Jay Chou"
+          },
+          {
+            "line": 151594,
+            "day": "2025-04-30",
+            "country": "TW",
+            "track": "1Ah8dQEPYpmtl7FRvXJOOU",
+            "rank": 47,
+            "name": "earthquake",
+            "artist": "JISOO",
+            "retained_track": "10zywlg5b0gQOC3q1A7ADx",
+            "retained_name": "earthquake",
+            "retained_artist": "JISOO"
+          },
+          {
+            "line": 151480,
+            "day": "2025-04-30",
+            "country": "US",
+            "track": "58ge6dfP91o9oXMzq3XkIS",
+            "rank": 35,
+            "name": "505",
+            "artist": "Arctic Monkeys",
+            "retained_track": "0BxE4FqsDD1Ot4YuBXwAPp",
+            "retained_name": "505",
+            "retained_artist": "Arctic Monkeys"
+          },
+          {
+            "line": 151269,
+            "day": "2025-04-30",
+            "country": "ZA",
+            "track": "6txAWGckgEGJIhLjhNdtE9",
+            "rank": 26,
+            "name": "Residuals",
+            "artist": "Chris Brown",
+            "retained_track": "4t4rGgiVX7woTmlnW9SHJ7",
+            "retained_name": "Residuals",
+            "retained_artist": "Chris Brown"
+          },
+          {
+            "line": 151285,
+            "day": "2025-04-30",
+            "country": "ZA",
+            "track": "5WphWTUIfRe7x8NZss79cY",
+            "rank": 41,
+            "name": "Let Me Love You",
+            "artist": "Mario",
+            "retained_track": "7GaFYUqP2WdR4KTPk7cXoP",
+            "retained_name": "Let Me Love You",
+            "retained_artist": "Mario"
+          }
+        ]
+      },
+      {
+        "file": "may-2025.json",
+        "from": "2025-05-01",
+        "through": "2025-05-31",
+        "tracks": 4010,
+        "observations": 110040,
+        "sha256": "356fb741c245213cf26532e9de553fb3f0d9dc384f8a1762caab780df71528a9",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 0,
+          "examples": []
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 110040,
+        "ambiguous_source_charts": [],
+        "ambiguous_charts_appearing_complete_in_bundle": [],
+        "omitted_source_record_details": []
+      },
+      {
+        "file": "june-2025.json",
+        "from": "2025-06-01",
+        "through": "2025-06-30",
+        "tracks": 2898,
+        "observations": 39050,
+        "sha256": "02ba37cc9fd75b00e95e005f235cb720971c2a6b51da04c28a7cc8ac45ec87f6",
+        "expected_not_in_source": {
+          "count": 0,
+          "examples": []
+        },
+        "source_not_in_expected": {
+          "count": 0,
+          "examples": []
+        },
+        "labels_without_source_match": {
+          "count": 0,
+          "examples": []
+        },
+        "source_rows": 39050,
+        "ambiguous_source_charts": [],
+        "ambiguous_charts_appearing_complete_in_bundle": [],
+        "omitted_source_record_details": []
+      }
+    ],
+    "discrepancies": [
+      {
+        "file": "april-2025.json",
+        "type": "source_not_in_expected",
+        "count": 41
+      }
+    ],
+    "genre_note": "Bundled genres and genreSource are external catalog enrichment, not fields supplied by this CSV."
+  }
+}
