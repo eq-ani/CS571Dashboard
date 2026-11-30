@@ -8,6 +8,10 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The dashboard opens on May 2025 for the United States, Brazil, and Japan. Search or sort the country-comparison heatmap, select a song to see its daily rank history, and pin a reference track to compare both on the same scale. The third view shows daily genre chart share. Country, period, and date filters apply to all three views; song search and selection affect the song views. Select a genre legend label to highlight its series. Both timeline views include expandable daily-value tables for keyboard and touch access.
 
+Use **Country-specific hits** and choose a focus country to rank songs by their chart days there minus the average chart days in the other selected countries. This comparison uses only dates with complete charts in every selected country. The added column shows the difference in days; selecting a song explains the contributing counts. Heatmap cells continue to show appearances on all complete dates in the selected window. With fewer than two countries or no shared complete dates, scores are unavailable and the table falls back to total chart days with an explanation.
+
+Use **Largest daily rank rise** or **Largest daily rank fall** to find the largest movements across the selected countries. Comparisons require consecutive calendar dates with complete charts and observed ranks on both days; they never bridge a missing chart or an outside-top-50 gap. Song details show the country, dates, and before/after ranks for the largest rise and fall, including the reference track. Unchanged ranks are distinguished from having no comparable observations. A rank change measures chart positions rather than listening volume.
+
 ## Project structure
 
 | Path | Purpose |
@@ -34,6 +38,8 @@ Genre enrichment uses the [iTunes Search API](https://itunes.apple.com/search). 
 Rebuild with `python3 scripts/prepare_data.py /path/to/universal_top_spotify_songs.csv --month 2025-05`. Repeat `--month` for other months and use `--markets US BR JP` to restrict countries. The manifest is replaced with the requested extraction scope. Add `--enrich-genres` to reuse matched catalog records and look up missing labels; enrichment stops on a rate limit, and rerunning later retries missing labels. Source CSV genre fields, when present, are recorded separately as CSV metadata. Duplicate ranks or track IDs and ranks outside 1–50 are rejected. The raw CSV is not included or needed to run the dashboard; keep downloads in the ignored `data/kaggle/` folder.
 
 Run the focused regression checks with `node --test tests/dashboard.test.cjs` and `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'`.
+
+Audit the supplied archive with `python3 scripts/audit_source_zip.py "Top Spotify Songs in 73 Countries.zip"`. The ZIP is ignored by Git. The audit streams the CSV without extracting it, verifies ZIP integrity, profiles source coverage and missing values, and reconciles every bundled observation. Results are saved to `validation/source-zip-audit.json`, including omitted source records and ambiguous source charts that appear complete after deduplication. Genre enrichment is separate from this source-data reconciliation because the CSV has no genre field.
 
 ## Contribution workflow
 

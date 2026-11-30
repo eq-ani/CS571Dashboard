@@ -99,6 +99,38 @@ function dailyValues(panel, headers, rows) {
   });
 }
 
+function focusComparison(track, focus, countries, days) {
+  if (countries.length < 2 || !countries.includes(focus) || !days.length) return null;
+  const count = country => d3.sum(days, i => Number(chartRank(track, country, i) !== null));
+  const focusDays = count(focus);
+  const otherAverage = d3.mean(countries.filter(country => country !== focus), count);
+  return {focusDays, otherAverage, score: focusDays - otherAverage};
+}
+
+function rankMovements(track, countries, days, isComplete) {
+  const result = {rise: null, fall: null, pairs: 0};
+  for (const country of countries) {
+    if (!track.ranks[country]) continue;
+    for (let index = 1; index < days.length; index++) {
+      const fromDay = days[index - 1], toDay = days[index];
+      if (toDay !== fromDay + 1 || !isComplete(country, fromDay) || !isComplete(country, toDay)) continue;
+      const fromRank = chartRank(track, country, fromDay), toRank = chartRank(track, country, toDay);
+      if (fromRank === null || toRank === null) continue;
+      result.pairs++;
+      const delta = fromRank - toRank;
+      if (!delta) continue;
+      const direction = delta > 0 ? 'rise' : 'fall';
+      const change = Math.abs(delta);
+      if (!result[direction] || change > result[direction].change) result[direction] = {country, fromDay, toDay, fromRank, toRank, change};
+    }
+  }
+  return result;
+}
+
+function movementLabel(movement) {
+  return `${markets[movement.country] || movement.country} · ${dateLabel(day(movement.fromDay))} #${movement.fromRank} → ${dateLabel(day(movement.toDay))} #${movement.toRank}`;
+}
+
 function render() {
   if (loading) return;
   const days = range();
@@ -117,21 +149,53 @@ function render() {
   const count = (track, country) => !track.ranks[country] ? 0 : d3.sum(completeDays(country), i => Number(chartRank(track, country, i) !== null));
   const completeCount = d3.sum(countries, country => completeDays(country).length);
   $('#coverage').textContent = `${periodLabel(days)} · ${countries.length} countries · ${completeCount}/${days.length * countries.length} complete country-day charts. Counts exclude unavailable or incomplete charts; — means no complete charts.`;
+  const sort = $('#sort').value;
+  const previousFocus = $('#focus-country').value;
+  d3.select('#focus-country').selectAll('option').data(countries, d => d).join('option')
+    .attr('value', d => d).text(d => markets[d] || d);
+  const focus = countries.includes(previousFocus) ? previousFocus : countries[0];
+  $('#focus-country').value = focus;
+  $('#focus-country').disabled = countries.length < 2;
+  $('#focus-control').hidden = sort !== 'focus';
+  const comparableDays = days.filter(i => countries.every(country => completeChart(country, i)));
+  const canCompare = countries.length >= 2 && comparableDays.length > 0;
+  const notes = {
+    examples: 'Featured examples first, then total chart days across the selected countries.',
+    reach: 'Countries charted counts selected countries where a song appeared on at least one complete chart in this date range.',
+    days: 'Total chart days adds appearances across selected countries. A song appearing in two countries on the same day counts twice, so the total can exceed the date range.',
+    focus: canCompare ? `${markets[focus] || focus} chart days minus the average in the other selected countries, using ${comparableDays.length} dates complete in every selected country. Positive values mean greater persistence in the focus country. Heatmap cells still show all available complete chart days.` :
+      `${countries.length < 2 ? 'Select at least two countries to compare country-specific hits.' : 'No dates have complete charts in every selected country. Choose fewer countries or another date range.'} Comparison scores are unavailable; songs are ordered by total chart days.`,
+    rise: 'Largest daily rise across selected countries: a lower rank number is better. Only consecutive dates with complete charts and observed ranks on both days are compared. Songs without a comparable pair appear last.',
+    fall: 'Largest daily fall across selected countries: a higher rank number is worse. Only consecutive dates with complete charts and observed ranks on both days are compared. Songs without a comparable pair appear last.'
+  };
+  $('#sort-note').textContent = notes[sort];
   const query = $('#search').value.trim().toLowerCase();
   const rows = tracks.map(track => {
     const counts = countries.map(country => completeDays(country).length ? count(track, country) : null);
-    return {track, counts, total: d3.sum(counts), reach: counts.filter(d => d > 0).length};
+    return {track, counts, total: d3.sum(counts), reach: counts.filter(d => d > 0).length,
+      focus: sort === 'focus' && canCompare ? focusComparison(track, focus, countries, comparableDays) : null,
+      movements: sort === 'rise' || sort === 'fall' ? rankMovements(track, countries, days, completeChart) : null};
   }).filter(d => d.reach && `${d.track.name} ${d.track.artist}`.toLowerCase().includes(query));
   const featuredOrder = row => featured.includes(row.track.id) ? featured.indexOf(row.track.id) : Infinity;
-  const sort = $('#sort').value;
+  const movementScore = row => row.movements.pairs ? row.movements[sort]?.change || 0 : -Infinity;
   rows.sort((a, b) => (sort === 'examples' ? featuredOrder(a) - featuredOrder(b) :
-    sort === 'reach' ? b.reach - a.reach : b.total - a.total) || b.total - a.total || d3.ascending(a.track.name, b.track.name));
+    sort === 'reach' ? b.reach - a.reach : sort === 'focus' && canCompare ? b.focus.score - a.focus.score :
+    sort === 'rise' || sort === 'fall' ? movementScore(b) - movementScore(a) : b.total - a.total) ||
+    b.total - a.total || d3.ascending(a.track.name, b.track.name));
   if (!selected && rows.length) selected = rows[0].track.id;
   page = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1));
   const visible = rows.slice(page * pageSize, (page + 1) * pageSize);
   const fill = d3.scaleSequential([0, days.length], d3.interpolateBuGn);
+  const discovery = ['focus', 'rise', 'fall'].includes(sort);
+  const metric = row => {
+    if (sort === 'focus') return {text: row.focus ? `${d3.format('+.1f')(row.focus.score)} days` : 'Unavailable',
+      note: row.focus ? `${row.focus.focusDays} focus-country days − ${d3.format('.1f')(row.focus.otherAverage)} average days elsewhere, over ${comparableDays.length} comparable dates.` : notes.focus};
+    const movement = row.movements[sort];
+    return {text: !row.movements.pairs ? 'No comparable pair' : movement ? `${movement.change} places` : !row.movements.rise && !row.movements.fall ? 'No rank change' : `No ${sort}`,
+      note: movement ? movementLabel(movement) : !row.movements.pairs ? 'No consecutive ranked observations in complete charts.' : 'No observed movement in this direction.'};
+  };
   d3.select('#heatmap thead').selectAll('tr').data([null]).join('tr').selectAll('th')
-    .data(['Song / artist', ...countries.map(c => markets[c] || c)]).join('th').attr('scope', 'col').text(d => d);
+    .data(['Song / artist', ...countries.map(c => markets[c] || c), ...(discovery ? [sort === 'focus' ? 'Focus advantage' : sort === 'rise' ? 'Largest daily rise' : 'Largest daily fall'] : [])]).join('th').attr('scope', 'col').text(d => d);
   const tr = d3.select('#heatmap tbody').selectAll('tr').data(visible, d => d.track.id).join('tr');
   const buttons = tr.selectAll('th').data(d => [d.track]).join('th').attr('scope', 'row')
     .selectAll('button').data(d => [d]).join('button').attr('class', 'song')
@@ -139,9 +203,12 @@ function render() {
     .on('click', (_, d) => { selected = d.id; if (pinned === selected) pinned = null; render(); });
   buttons.selectAll('span').data(d => [d.name]).join('span').text(d => d);
   buttons.selectAll('small').data(d => [d.artist]).join('small').text(d => d);
-  tr.selectAll('td').data(d => d.counts).join('td')
-    .style('background', d => d === null ? '#f0f5f4' : fill(d)).style('color', d => d / days.length > .62 ? 'white' : '#152826')
-    .text(d => d === null ? '—' : d);
+  tr.selectAll('td').data(d => [...d.counts.map(value => ({value})), ...(discovery ? [{metric: metric(d)}] : [])]).join('td')
+    .attr('class', d => d.metric ? 'discovery-value' : null)
+    .attr('title', d => d.metric?.note || null)
+    .style('background', d => d.metric || d.value === null ? '#f0f5f4' : fill(d.value))
+    .style('color', d => !d.metric && d.value / days.length > .62 ? 'white' : '#152826')
+    .text(d => d.metric ? d.metric.text : d.value === null ? '—' : d.value);
   $('#match-count').textContent = rows.length ? `${page * pageSize + 1}–${page * pageSize + visible.length} of ${rows.length} songs` : 'No matching songs';
   $('#prev').disabled = page === 0;
   $('#next').disabled = (page + 1) * pageSize >= rows.length;
@@ -151,7 +218,7 @@ function render() {
   legend.selectAll('.swatch').data(d3.range(6)).join('span').attr('class', 'swatch')
     .attr('aria-hidden', 'true').style('background', d => fill(days.length * d / 5));
   legend.append('span').text(days.length);
-  if (selected) renderDetail(days, countries, count, completeDays);
+  if (selected) renderDetail(days, countries, count, completeDays, {focus, days: comparableDays, enabled: sort === 'focus'});
   renderGenre(days, countries);
 }
 
@@ -225,7 +292,7 @@ function renderGenre(days, countries) {
   }
 }
 
-function renderDetail(days, countries, count, completeDays) {
+function renderDetail(days, countries, count, completeDays, comparison) {
   const chosen = [selected, pinned].filter(Boolean).map(id => tracks.find(t => t.id === id)).filter(Boolean);
   if (!chosen.length) return;
   $('#detail').hidden = false;
@@ -246,6 +313,24 @@ function renderDetail(days, countries, count, completeDays) {
     panel.selectAll('*').remove();
     panel.append('h3').text(`${track.name} — ${track.artist}`);
     panel.append('p').text(countries.map(c => `${markets[c] || c}: ${count(track, c)}/${completeDays(c).length} complete chart days`).join('   ·   '));
+    if (comparison.enabled) {
+      const result = focusComparison(track, comparison.focus, countries, comparison.days);
+      panel.append('p').attr('class', 'movement-summary').text(result ?
+        `Focus advantage in ${markets[comparison.focus] || comparison.focus}: ${d3.format('+.1f')(result.score)} days = ${result.focusDays} chart days here − ${d3.format('.1f')(result.otherAverage)} average chart days in the other selected countries, over ${comparison.days.length} shared complete dates.` :
+        'Focus comparison unavailable: select at least two countries with shared complete chart dates.');
+    }
+    const movements = rankMovements(track, countries, days, completeChart);
+    if (!movements.pairs) {
+      panel.append('p').attr('class', 'movement-summary').text('No comparable rank movement: there are no consecutive dates with observed ranks in complete charts.');
+    } else if (!movements.rise && !movements.fall) {
+      panel.append('p').attr('class', 'movement-summary').text(`No rank change across ${movements.pairs} consecutive ranked observation pairs.`);
+    } else {
+      for (const direction of ['rise', 'fall']) {
+        const movement = movements[direction];
+        panel.append('p').attr('class', 'movement-summary').text(movement ?
+          `Largest daily ${direction}: ${movement.change} places · ${movementLabel(movement)}` : `No observed daily ${direction} in this selection.`);
+      }
+    }
     const {svg, x, y} = timePlot(panel, days, [1, 50], [1, 10, 20, 30, 40, 50], `Daily chart ranks for ${track.name}. Rank 1 is at the top.`);
     const data = countries.map(c => ({c, values: days.map(i => ({i, rank: completeChart(c, i) ? chartRank(track, c, i) : null}))}));
     const line = d3.line().defined(d => d.rank !== null).x(d => x(day(d.i))).y(d => y(d.rank));
@@ -310,7 +395,7 @@ d3.json('./data/manifest.json').then(manifest => {
       console.error(error);
     }
   };
-  for (const selector of ['#search', '#sort', '#start', '#end', '#countries']) {
+  for (const selector of ['#search', '#sort', '#focus-country', '#start', '#end', '#countries']) {
     d3.selectAll(selector).on(selector === '#search' ? 'input' : 'change', () => { page = 0; render(); });
   }
   d3.select('#month').on('change', event => loadMonth(monthChoices.find(m => m.id === event.target.value)));

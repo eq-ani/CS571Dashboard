@@ -10,8 +10,8 @@ const context = vm.createContext({console, setTimeout, clearTimeout,
   document: {querySelector: selector => inputs[selector.slice(1)]}});
 vm.runInContext(fs.readFileSync(path.join(root, 'docs/vendor/d3.min.js'), 'utf8'), context);
 const source = fs.readFileSync(path.join(root, 'docs/js/charts.js'), 'utf8').split("\nd3.json('./data/manifest.json')")[0];
-vm.runInContext(source + '\nglobalThis.api = {mergeMonths, chartCoverage, genreData, genreNames, range};', context);
-const {mergeMonths, chartCoverage, genreData, genreNames, range} = context.api;
+vm.runInContext(source + '\nglobalThis.api = {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements};', context);
+const {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements} = context.api;
 
 test('combined periods preserve missing months and country-specific calendar offsets', () => {
   const months = [{year: 2025, month: 1, days: 31}, {year: 2025, month: 3, days: 31}];
@@ -102,4 +102,63 @@ test('bundled May charts retain the handoff reference counts', () => {
     const track = tracks.find(t => t.id === id);
     assert.deepEqual(['US', 'BR', 'JP'].map(c => (track.ranks[c] || []).filter(r => r !== null).length), expected);
   }
+});
+
+test('focus advantage uses the mean of every other selected country on shared dates', () => {
+  const track = {ranks: {US: [1, 2, 3], BR: [4, null, null]}};
+  const result = focusComparison(track, 'US', ['US', 'BR', 'JP'], [0, 1, 2]);
+  assert.equal(result.focusDays, 3);
+  assert.equal(result.otherAverage, .5);
+  assert.equal(result.score, 2.5);
+  const subset = focusComparison(track, 'US', ['US', 'BR', 'JP'], [0]);
+  assert.equal(subset.score, .5);
+});
+
+test('focus comparison is unavailable with no shared dates or fewer than two countries', () => {
+  const track = {ranks: {US: [1]}};
+  assert.equal(focusComparison(track, 'US', ['US'], [0]), null);
+  assert.equal(focusComparison(track, 'US', ['US', 'BR'], []), null);
+  assert.equal(focusComparison(track, 'JP', ['US', 'BR'], [0]), null);
+});
+
+test('rank movement identifies direction and the exact observations across countries', () => {
+  const movements = rankMovements({ranks: {US: [9, 31, 2], BR: [50, 1, 3]}}, ['US', 'BR'], [0, 1, 2], () => true);
+  assert.equal(movements.pairs, 4);
+  assert.equal(movements.rise.change, 49);
+  assert.equal(movements.rise.country, 'BR');
+  assert.equal(movements.rise.fromRank, 50);
+  assert.equal(movements.rise.toRank, 1);
+  assert.equal(movements.fall.change, 22);
+  assert.equal(movements.fall.fromDay, 0);
+  assert.equal(movements.fall.toDay, 1);
+});
+
+test('rank movement cannot cross gaps, incomplete charts, or nonconsecutive dates', () => {
+  const track = {ranks: {US: [1, null, 50, 1, 50]}};
+  const movements = rankMovements(track, ['US'], [0, 1, 2, 3, 4], (_, i) => i !== 3);
+  assert.equal(movements.pairs, 0);
+  assert.equal(movements.rise, null);
+  assert.equal(movements.fall, null);
+  assert.equal(rankMovements(track, ['US'], [0, 4], () => true).pairs, 0);
+});
+
+test('unchanged ranks are distinguishable from missing comparable pairs', () => {
+  const unchanged = rankMovements({ranks: {US: [10, 10]}}, ['US'], [0, 1], () => true);
+  assert.equal(unchanged.pairs, 1);
+  assert.equal(unchanged.rise, null);
+  assert.equal(unchanged.fall, null);
+  assert.equal(rankMovements({ranks: {US: [10, null]}}, ['US'], [0, 1], () => true).pairs, 0);
+});
+
+test('May reference examples have independently known focus advantages and rank falls', () => {
+  const tracks = JSON.parse(fs.readFileSync(path.join(root, 'docs/data/may-2025.json')));
+  const countries = ['US', 'BR', 'JP'];
+  const track = tracks.find(t => t.id === '7so0lgd0zP2Sbgs2d7a1SZ');
+  assert.equal(focusComparison(track, 'US', countries, Array.from({length: 31}, (_, i) => i)).score, 15.5);
+  const apt = tracks.find(t => t.id === '4wJ5Qq0jBN4ajy7ouZIV1c');
+  assert.equal(focusComparison(apt, 'JP', countries, Array.from({length: 31}, (_, i) => i)).score, 24);
+  const movement = rankMovements(track, ['US'], [15, 16], () => true);
+  assert.equal(movement.fall.fromRank, 9);
+  assert.equal(movement.fall.toRank, 31);
+  assert.equal(movement.fall.change, 22);
 });
