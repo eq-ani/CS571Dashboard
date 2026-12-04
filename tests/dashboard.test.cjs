@@ -10,8 +10,8 @@ const context = vm.createContext({console, setTimeout, clearTimeout,
   document: {querySelector: selector => inputs[selector.slice(1)]}});
 vm.runInContext(fs.readFileSync(path.join(root, 'docs/vendor/d3.min.js'), 'utf8'), context);
 const source = fs.readFileSync(path.join(root, 'docs/js/charts.js'), 'utf8').split("\nd3.json('./data/manifest.json')")[0];
-vm.runInContext(source + '\nglobalThis.api = {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements};', context);
-const {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements} = context.api;
+vm.runInContext(source + '\nglobalThis.api = {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements, periodChoices, mergeQuality};', context);
+const {mergeMonths, chartCoverage, genreData, genreNames, range, focusComparison, rankMovements, periodChoices, mergeQuality} = context.api;
 
 test('combined periods preserve missing months and country-specific calendar offsets', () => {
   const months = [{year: 2025, month: 1, days: 31}, {year: 2025, month: 3, days: 31}];
@@ -161,4 +161,50 @@ test('May reference examples have independently known focus advantages and rank 
   assert.equal(movement.fall.fromRank, 9);
   assert.equal(movement.fall.toRank, 31);
   assert.equal(movement.fall.change, 22);
+});
+
+
+test('year choices and merged quality preserve all 366 days and leap-day positions', () => {
+  const months = Array.from({length: 12}, (_, i) => ({id: `m${i}`, year: 2024, month: i + 1,
+    days: new Date(Date.UTC(2024, i + 1, 0)).getUTCDate()}));
+  const year = periodChoices(months).find(period => period.id === 'year-2024');
+  assert.equal(year.label, '2024 — Full year');
+  const data = months.map(month => [{id: 'song', ranks: {US: Array(month.days).fill(1)}}]);
+  data[1][0].ranks.US[28] = 29;
+  data[2][0].ranks.US[0] = 30;
+  const merged = mergeMonths(year.segments, data);
+  assert.equal(merged.days, 366);
+  assert.equal(merged.tracks[0].ranks.US[59], 29);
+  assert.equal(merged.tracks[0].ranks.US[60], 30);
+  const quality = mergeQuality(months, {m1: {US: Array(29).fill('complete')}, m2: {US: ['ambiguous']}}, 366);
+  assert.equal(quality.US[59], 'complete');
+  assert.equal(quality.US[60], 'ambiguous');
+  assert.equal(quality.US[61], 'missing');
+});
+
+test('source quality cannot be overridden by apparently complete processed ranks', () => {
+  const tracks = Array.from({length: 50}, (_, i) => ({ranks: {US: [i + 1, i + 1]}}));
+  const coverage = chartCoverage(tracks, 2, {US: ['ambiguous', 'complete']});
+  assert.equal(coverage.get('US')[0], false);
+  assert.equal(coverage.get('US')[1], true);
+});
+
+test('April competing observations are retained and all 26 affected charts are excluded', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'docs/data/april-2025.json')));
+  const statuses = JSON.parse(fs.readFileSync(path.join(root, 'docs/data/chart-quality.json')))['april-2025'];
+  const coverage = chartCoverage(data, 30, statuses);
+  assert.equal(Object.values(statuses).filter(days => days[29] === 'ambiguous').length, 26);
+  for (const [country, days] of Object.entries(statuses)) {
+    if (days[29] === 'ambiguous') assert.equal(coverage.get(country)[29], false);
+  }
+  assert.equal(data.reduce((total, track) => total + Object.values(track.ranks).reduce((n, ranks) => n + ranks.filter(rank => rank !== null).length, 0), 0), 78161);
+});
+
+
+test('a date window inside a combined period labels its actual year', () => {
+  vm.runInContext("monthInfo = {year: 2024, month: 1}; globalThis.label = periodLabel([366, 396]);", context);
+  assert.equal(context.label, 'Jan 01–Jan 31 2025');
+  vm.runInContext("globalThis.label = periodLabel([365, 366]);", context);
+  assert.equal(context.label, 'Dec 31 2024–Jan 01 2025');
+  vm.runInContext("monthInfo = {year: 2025, month: 5, days: 31};", context);
 });

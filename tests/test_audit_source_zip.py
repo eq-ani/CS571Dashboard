@@ -21,6 +21,8 @@ class SourceZipAuditTests(unittest.TestCase):
             data = root / 'docs/data'
             data.mkdir(parents=True)
             manifest = {'markets': ['US'], 'months': [{'id': 'may-2025', 'file': 'may-2025.json', 'year': 2025, 'month': 5, 'days': 31}]}
+            manifest['qualityFile'] = 'chart-quality.json'
+            (data / 'chart-quality.json').write_text(json.dumps({'may-2025': {'US': ['complete'] * 31}}))
             (data / 'manifest.json').write_text(json.dumps(manifest))
             tracks = [{'id': str(i), 'name': f'Song {i}', 'artist': 'Artist', 'ranks': {'US': [i + 1] + [None] * 30}} for i in range(50)]
             (data / 'may-2025.json').write_text(json.dumps(tracks))
@@ -55,6 +57,12 @@ class SourceZipAuditTests(unittest.TestCase):
             self.assertEqual(coverage['complete_charts'], 1)
             self.assertEqual(coverage['absent_days'], 365)
             self.assertTrue(report['archive']['csv_crc_verified'])
+            self.assertEqual(len(report['reconciliation']['quality_discrepancies']), 31)
+            self.assertEqual(report['reconciliation']['quality_discrepancies'][0]['expected'], 'ambiguous')
+            scope = report['reconciliation']['scope_accounting']
+            self.assertEqual(scope['source_observations_in_requested_scope'], 53)
+            self.assertEqual(scope['excluded_nonblank_rows_outside_requested_scope'], 50)
+            self.assertEqual(scope['excluded_blank_country_rows'], 1)
 
 
 if __name__ == '__main__':

@@ -168,8 +168,8 @@ def audit(archive, root, database):
     source_years = [dict(row) for row in database.execute('SELECT SUBSTR(day,1,4) AS year,COUNT(*) AS rows,COUNT(DISTINCT track) AS tracks,COUNT(DISTINCT day) AS dates FROM source GROUP BY year ORDER BY year')]
     source_markets = [dict(row) for row in database.execute('SELECT country,COUNT(*) AS rows,COUNT(DISTINCT track) AS tracks,MIN(day) AS first_date,MAX(day) AS last_date FROM source GROUP BY country ORDER BY country')]
     mismatches = []
-    expected_issues.extend(dict(row) for row in database.execute('''SELECT file,day,country,rank,
-        'duplicate_rank_slot' AS issue,COUNT(*) AS rows FROM expected GROUP BY file,day,country,rank HAVING COUNT(*)>1'''))
+    preserved_conflicts = [dict(row) for row in database.execute('''SELECT file,day,country,rank,
+        'duplicate_rank_slot' AS issue,COUNT(*) AS rows FROM expected GROUP BY file,day,country,rank HAVING COUNT(*)>1''')]
     for bundle in bundles:
         name = bundle['file']
         bundle['expected_not_in_source'] = sample_query(database, '''SELECT e.* FROM expected e WHERE e.file=? AND NOT EXISTS
@@ -202,6 +202,28 @@ def audit(archive, root, database):
             (SELECT 1 FROM expected matched WHERE matched.file=? AND matched.day=s.day AND matched.country=s.country
             AND matched.track=s.track AND matched.rank=s.rank) ORDER BY s.day,s.country,s.rank''',
             (name,bundle['from'],bundle['through'],json.dumps(manifest['markets']),name))]
+    quality_issues = []
+    if manifest.get('qualityFile'):
+        quality = json.loads((root / 'docs/data' / manifest['qualityFile']).read_text())
+        source_charts = {(row['country'], row['day']): row for row in database.execute('SELECT * FROM charts')}
+        for month in manifest['months']:
+            for country in manifest['markets']:
+                statuses = quality.get(month['id'], {}).get(country, [])
+                if len(statuses) != month['days']:
+                    quality_issues.append({'month': month['id'], 'country': country, 'issue': 'quality_array_length'})
+                    continue
+                for index, status in enumerate(statuses):
+                    day = date(month['year'], month['month'], index + 1).isoformat()
+                    chart = source_charts.get((country, day))
+                    expected = ('missing' if not chart else 'ambiguous' if chart['rows'] != chart['ranks'] or chart['rows'] != chart['tracks']
+                                else 'complete' if chart['rows'] == 50 and chart['min_rank'] == 1 and chart['max_rank'] == 50 else 'incomplete')
+                    if status != expected:
+                        quality_issues.append({'month': month['id'], 'country': country, 'day': day, 'actual': status, 'expected': expected})
+    scope_rows = sum(bundle['source_rows'] for bundle in bundles)
+    scope = {'source_rows': total, 'exported_observations': sum(bundle['observations'] for bundle in bundles),
+             'source_observations_in_requested_scope': scope_rows,
+             'excluded_blank_country_rows': missing['country'],
+             'excluded_nonblank_rows_outside_requested_scope': total - missing['country'] - scope_rows}
     year = 2024
     year_days = {(date(year, 1, 1) + timedelta(days=i)).isoformat() for i in range(366 if calendar.isleap(year) else 365)}
     coverage_2024 = []
@@ -231,7 +253,7 @@ def audit(archive, root, database):
                    'coverage_2024': coverage_2024,
                    'genre_fields': [field for field in fields if 'genre' in field.lower()]},
         'reconciliation': {'key': ['snapshot_date', 'country', 'spotify_id', 'daily_rank'],
-                           'bundled_structure_issues': expected_issues, 'months': bundles, 'discrepancies': mismatches,
+                           'scope_accounting': scope, 'quality_discrepancies': quality_issues, 'bundled_structure_issues': expected_issues, 'preserved_rank_conflicts': preserved_conflicts, 'months': bundles, 'discrepancies': mismatches,
                            'genre_note': 'Bundled genres and genreSource are external catalog enrichment, not fields supplied by this CSV.'}
     }
     return report

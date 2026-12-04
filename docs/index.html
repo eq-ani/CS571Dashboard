@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spotify Chart Explorer</title>
-<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=issue5-square-legends">
 <main>
   <header><p class="eyebrow">CS571 · Dashboard prototype</p><h1>Spotify Chart Explorer</h1><p>Compare which songs on Spotify were in the charts, and see how long they stayed and where they ranked across different countries.</p></header>
   <div class="filters" aria-label="Chart filters">
@@ -21,23 +21,20 @@
     <label>Sort by <select id="sort" aria-describedby="sort-note"><option value="examples">Featured examples</option><option value="reach">Countries charted</option><option value="days">Total chart days</option><option value="focus">Country-specific hits</option><option value="rise">Largest daily rank rise</option><option value="fall">Largest daily rank fall</option></select></label>
     <span id="focus-control" hidden><label>Focus country <select id="focus-country" aria-describedby="sort-note"></select></label></span></div></div>
     <p id="sort-note" class="footnote" aria-live="polite"></p>
-    <div class="table-wrap"><table id="heatmap" aria-describedby="overview-note"><thead></thead><tbody></tbody></table></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Country comparison. Scroll horizontally for more countries."><table id="heatmap" aria-describedby="overview-note"><thead></thead><tbody></tbody></table></div>
     <div class="view-foot"><p id="match-count" aria-live="polite"></p><div id="legend" aria-label="Heatmap legend"></div><div id="paging"><button id="prev">Previous</button> <button id="next">Next</button></div></div>
   </section>
   <section id="detail" aria-labelledby="detail-title" hidden>
     <div class="view-head"><div><h2 id="detail-title">Daily rank history</h2><p id="detail-period"></p></div><label>Pin a reference track <select id="reference"></select></label></div>
     <div id="series-key"></div><div id="rank-plots"></div>
-    <p class="footnote">Rank 1 is the highest position. Gaps mean outside the top 50 on a complete chart, or an unavailable chart; daily values distinguish the two. Rank does not measure listening volume.</p>
+    <p class="footnote">Rank 1 is highest. Gaps indicate outside the top 50 or missing data.</p>
   </section>
   <section id="genre" aria-labelledby="genre-title">
     <div class="view-head"><div><h2 id="genre-title">Genre chart share over time</h2><p id="genre-period"></p></div></div>
-    <p id="genre-note" class="footnote">Compare one panel per country on matching scales. Each line shows a genre’s share of that country’s daily top 50, using one primary genre per track. This is chart presence, not streams or listening volume.</p>
-    <p class="footnote">Genres sourced from iTunes through song-title and primary-artist matching.</p>
+    <p id="genre-note" class="footnote">Daily top-50 genre share by country. Genres sourced from iTunes.</p>
     <div id="genre-key"></div><div id="genre-plot"></div>
-    <p id="genre-coverage" class="footnote" aria-live="polite"></p>
-    <p class="footnote">Unclassified entries remain in each country’s denominator. Missing or incomplete charts create gaps only in that country’s panel. Song search and selection affect song views; genre panels summarize all chart entries in the selected countries and dates.</p>
   </section>
-  <footer>Source: <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Asaniczka, Top Spotify Songs in 73 Countries</a> · Version 608 · Monthly extracts</footer>
+  <footer>Source: <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Asaniczka, Top Spotify Songs in 73 Countries</a> · 2024–June 2025 extracts · <a href="./limitations.html">Data and limitations</a></footer>
 </main>
 <script src="./vendor/d3.min.js"></script>
 <script src="./js/charts.js"></script>

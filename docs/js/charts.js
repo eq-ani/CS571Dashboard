@@ -14,11 +14,12 @@ const $ = selector => document.querySelector(selector);
 const pageSize = 5;
 const plotSize = {w: 958, h: 210, left: 52, right: 32, top: 24, bottom: 30};
 let tracks = [], selected, pinned, page = 0, loading = true;
-let coverage = new Map(), selectedGenre = null;
+let coverage = new Map(), quality = {}, selectedGenre = null;
 const genreColors = d3.scaleOrdinal([...countryPalette, '#5c477e', '#007a78', '#9b3a58', '#8a6500', '#40632b', '#3d5480', '#9a4f19', '#615b45']);
 const chartRank = (track, market, i) => track.ranks[market]?.[i] ?? null;
 const completeChart = (market, i) => coverage.get(market)?.[i] === true;
-const periodLabel = days => `${dateLabel(day(days[0]))}–${dateLabel(day(days.at(-1)))} ${monthInfo.year}`;
+const unavailableLabel = (market, i) => quality[market]?.[i] === 'ambiguous' ? 'Chart ambiguous' : quality[market]?.[i] === 'incomplete' ? 'Chart incomplete' : 'Chart unavailable';
+const periodLabel = days => day(days[0]).getUTCFullYear() === day(days.at(-1)).getUTCFullYear() ? `${dateLabel(day(days[0]))}–${dateLabel(day(days.at(-1)))} ${day(days.at(-1)).getUTCFullYear()}` : `${dateLabel(day(days[0]))} ${day(days[0]).getUTCFullYear()}–${dateLabel(day(days.at(-1)))} ${day(days.at(-1)).getUTCFullYear()}`;
 
 function range() {
   const startValue = $('#start').value, endValue = $('#end').value;
@@ -29,7 +30,7 @@ function range() {
   return start >= 0 && end < monthInfo.days && start <= end ? d3.range(start, end + 1) : [];
 }
 
-function chartCoverage(data, days) {
+function chartCoverage(data, days, statuses = null) {
   const charts = new Map();
   for (const track of data) {
     for (const [market, ranks] of Object.entries(track.ranks)) {
@@ -39,8 +40,8 @@ function chartCoverage(data, days) {
       });
     }
   }
-  return new Map([...charts].map(([market, charts]) => [market, charts.map(ranks =>
-    ranks.length === 50 && new Set(ranks).size === 50 && ranks.every(rank => Number.isInteger(rank) && rank >= 1 && rank <= 50))]));
+  return new Map([...charts].map(([market, charts]) => [market, charts.map((ranks, i) =>
+    (!statuses || statuses[market]?.[i] === 'complete') && ranks.length === 50 && new Set(ranks).size === 50 && ranks.every(rank => Number.isInteger(rank) && rank >= 1 && rank <= 50))]));
 }
 
 function mergeMonths(months, datasets) {
@@ -67,6 +68,34 @@ function mergeMonths(months, datasets) {
   return {tracks: [...merged.values()], days};
 }
 
+function periodChoices(months) {
+  const choices = [...months];
+  for (const [year, segments] of d3.groups(months, month => month.year)) {
+    if (segments.length < 2) continue;
+    const fullYear = segments.length === 12 && segments.every((month, i) => month.month === i + 1);
+    choices.push({id: `year-${year}`, label: fullYear ? `${year} — Full year` : `${year} — Available months`,
+      year, month: segments[0].month, segments, combined: true});
+  }
+  if (months.length > 1) {
+    const first = months[0], last = months.at(-1);
+    choices.push({id: 'all-months', label: `${first.label}–${last.label}`, year: first.year, month: first.month, segments: months, combined: true});
+  }
+  return choices;
+}
+
+function mergeQuality(months, source, days) {
+  const start = new Date(Date.UTC(months[0].year, months[0].month - 1, 1));
+  const result = {};
+  for (const month of months) {
+    const offset = d3.utcDay.count(start, new Date(Date.UTC(month.year, month.month - 1, 1)));
+    for (const [country, statuses] of Object.entries(source[month.id] || {})) {
+      result[country] ??= Array(days).fill('missing');
+      statuses.forEach((status, i) => { result[country][offset + i] = status; });
+    }
+  }
+  return result;
+}
+
 function timePlot(panel, days, domain, ticks, label, format) {
   const {h, left, right, top, bottom} = plotSize;
   const w = Math.max(640, Math.min(plotSize.w, panel.node().clientWidth));
@@ -81,21 +110,26 @@ function timePlot(panel, days, domain, ticks, label, format) {
     .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke', '#dbe7e4'));
   const step = Math.max(1, Math.ceil((days.length - 1) / 6));
   const dates = days.filter((_, i) => i % step === 0 || i === days.length - 1);
+  // Keep the final label from overlapping the previous regular tick.
+  if (dates.length > 2 && dates.at(-1) - dates.at(-2) < step / 2) dates.splice(-2, 1);
   svg.append('g').attr('transform', `translate(0,${h - bottom})`)
     .call(d3.axisBottom(x).tickValues(dates.map(day)).tickFormat(dateLabel));
   return {svg, x, y};
 }
 
-function dailyValues(panel, headers, rows) {
+function dailyValues(panel, headers, rows, caption = 'Daily values for the displayed chart') {
   const details = panel.append('details').attr('class', 'chart-values');
   details.append('summary').text('View daily values');
-  const table = details.append('div').attr('class', 'table-wrap').attr('tabindex', 0)
-    .attr('role', 'region').attr('aria-label', 'Daily values. Scroll horizontally for more columns.').append('table');
-  table.append('caption').attr('class', 'sr-only').text('Daily values for the displayed chart');
-  table.append('thead').append('tr').selectAll('th').data(headers).join('th').attr('scope', 'col').text(d => d);
-  table.append('tbody').selectAll('tr').data(rows).join('tr').each(function(row) {
-    d3.select(this).append('th').attr('scope', 'row').text(row[0]);
-    d3.select(this).selectAll('td').data(row.slice(1)).join('td').text(d => d);
+  details.on('toggle', function() {
+    if (!this.open || this.querySelector('table')) return;
+    const table = details.append('div').attr('class', 'table-wrap').attr('tabindex', 0)
+      .attr('role', 'region').attr('aria-label', 'Daily values. Scroll horizontally for more columns.').append('table');
+    table.append('caption').attr('class', 'sr-only').text(caption);
+    table.append('thead').append('tr').selectAll('th').data(headers).join('th').attr('scope', 'col').text(d => d);
+    table.append('tbody').selectAll('tr').data(rows).join('tr').each(function(row) {
+      d3.select(this).append('th').attr('scope', 'row').text(row[0]);
+      d3.select(this).selectAll('td').data(row.slice(1)).join('td').text(d => d);
+    });
   });
 }
 
@@ -148,7 +182,7 @@ function render() {
   const completeDays = country => countryDays.get(country);
   const count = (track, country) => !track.ranks[country] ? 0 : d3.sum(completeDays(country), i => Number(chartRank(track, country, i) !== null));
   const completeCount = d3.sum(countries, country => completeDays(country).length);
-  $('#coverage').textContent = `${periodLabel(days)} · ${countries.length} countries · ${completeCount}/${days.length * countries.length} complete country-day charts. Counts exclude unavailable or incomplete charts; — means no complete charts.`;
+  $('#coverage').textContent = `${periodLabel(days)} · ${countries.length} countries · ${completeCount}/${days.length * countries.length} complete country-day charts. Counts exclude missing, incomplete, or ambiguous charts; — means no complete charts.`;
   const sort = $('#sort').value;
   const previousFocus = $('#focus-country').value;
   d3.select('#focus-country').selectAll('option').data(countries, d => d).join('option')
@@ -266,14 +300,13 @@ function renderGenre(days, countries) {
   key.selectAll('span').data(d => [d]).join('span').text(d => d);
   const plot = d3.select('#genre-plot');
   plot.selectAll('*').remove();
-  $('#genre-coverage').textContent = `Showing the same ${genres.length} of ${totals.length} classified genres in each country, ranked by total chart entries across the selection. All panels use the same date and percentage scales. Select a legend label to highlight that genre in every panel.`;
   for (const {country, daily, series} of panels) {
     const name = markets[country] || country;
     const panel = plot.append('div').attr('class', 'genre-panel').attr('data-country', country);
     panel.append('h3').text(name);
     const total = d3.sum(daily, d => d.total), classified = d3.sum(daily, d => d.classified);
     const validDays = daily.filter(d => d.counts).length;
-    panel.append('p').attr('class', 'footnote').text(`${validDays}/${days.length} complete chart days · ${classified.toLocaleString()}/${total.toLocaleString()} chart entries classified${total ? ` (${d3.format('.1%')(classified / total)})` : ''}.${classified < total ? ' Partial genre coverage: unclassified entries may change the apparent genre mix.' : ''}`);
+    panel.append('p').attr('class', 'footnote').text(`${validDays}/${days.length} complete chart days · ${classified.toLocaleString()}/${total.toLocaleString()} chart entries classified${total ? ` (${d3.format('.1%')(classified / total)})` : ''}.`);
     if (!validDays || !classified) {
       panel.append('p').attr('class', 'footnote').text(!validDays ? 'No complete charts are available for this country in the selected dates.' : 'No verified genre labels are available for this country in the selected dates.');
       continue;
@@ -283,12 +316,11 @@ function renderGenre(days, countries) {
     svg.selectAll('.genre-series').data(series, d => d.genre).join('path').attr('class', 'genre-series').attr('fill', 'none')
       .attr('stroke', d => genreColors(d.genre)).attr('stroke-width', 2).attr('opacity', d => !selectedGenre || d.genre === selectedGenre ? 1 : .18).attr('d', d => line(d.values));
     svg.selectAll('circle').data(series.flatMap(d => d.values.filter(v => v.score !== null).map(v => ({...v, genre: d.genre}))))
-      .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.score)).attr('r', 2.5)
+      .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.score)).attr('r', days.length > 90 ? 1 : 2.5)
       .attr('fill', d => genreColors(d.genre)).attr('opacity', d => !selectedGenre || d.genre === selectedGenre ? 1 : .18)
       .append('title').text(d => `${name}, ${d.genre}, ${dateLabel(day(d.i))}: ${d3.format('.1%')(d.score)} of chart entries`);
     dailyValues(panel, ['Date', ...genres, 'Unclassified', 'Classified / all entries'], daily.map((d, index) =>
-      [isoDate(day(d.i)), ...series.map(s => s.values[index].score === null ? 'Chart unavailable' : d3.format('.1%')(s.values[index].score)), d.counts ? d3.format('.1%')((d.total - d.classified) / d.total) : 'Chart unavailable', d.counts ? `${d.classified} / ${d.total}` : 'Chart unavailable']));
-    panel.select('.chart-values caption').text(`${name}: daily genre chart shares`);
+      [isoDate(day(d.i)), ...series.map(s => s.values[index].score === null ? unavailableLabel(country, d.i) : d3.format('.1%')(s.values[index].score)), d.counts ? d3.format('.1%')((d.total - d.classified) / d.total) : unavailableLabel(country, d.i), d.counts ? `${d.classified} / ${d.total}` : unavailableLabel(country, d.i)]), `${name}: daily genre chart shares`);
   }
 }
 
@@ -337,18 +369,18 @@ function renderDetail(days, countries, count, completeDays, comparison) {
     svg.selectAll('.series').data(data).join('path').attr('class', 'series').attr('fill', 'none')
       .attr('stroke', d => countryColor(d.c)).attr('stroke-width', 2).attr('d', d => line(d.values));
     svg.selectAll('circle').data(data.flatMap(({c, values}) => values.filter(d => d.rank !== null).map(d => ({...d, c}))))
-      .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.rank)).attr('r', 2.5)
+      .join('circle').attr('cx', d => x(day(d.i))).attr('cy', d => y(d.rank)).attr('r', days.length > 90 ? 1 : 2.5)
       .attr('fill', d => countryColor(d.c)).append('title').text(d => `${markets[d.c] || d.c}, ${dateLabel(day(d.i))}: #${d.rank}`);
     dailyValues(panel, ['Date', ...countries.map(c => markets[c] || c)], days.map(i => [isoDate(day(i)), ...countries.map(c =>
-      !completeChart(c, i) ? 'Chart unavailable' : chartRank(track, c, i) === null ? 'Outside top 50' : `#${chartRank(track, c, i)}`)]));
+      !completeChart(c, i) ? unavailableLabel(c, i) : chartRank(track, c, i) === null ? 'Outside top 50' : `#${chartRank(track, c, i)}`)]));
   });
 }
 
 d3.json('./data/manifest.json').then(manifest => {
   const months = manifest.months.slice().sort((a, b) => a.year - b.year || a.month - b.month);
-  const first = months[0], last = months.at(-1);
-  const combined = {id: 'all-months', label: `${first.label}–${last.label}`, year: first.year, month: first.month, combined: true};
-  const monthChoices = months.length > 1 ? [...months, combined] : months;
+  const first = months[0];
+  const monthChoices = periodChoices(months);
+  const qualityData = manifest.qualityFile ? d3.json(`./data/${manifest.qualityFile}`) : Promise.resolve(null);
   const availableCountries = manifest.markets;
   const defaultCountries = ['US', 'BR', 'JP'];
   const countryOrder = code => defaultCountries.includes(code) ? defaultCountries.indexOf(code) : Infinity;
@@ -368,11 +400,14 @@ d3.json('./data/manifest.json').then(manifest => {
     $('#error').hidden = true;
     for (const id of ['overview', 'detail', 'genre', 'coverage']) $(`#${id}`).hidden = true;
     try {
-      const data = month.combined ? mergeMonths(months, await Promise.all(months.map(getMonth))) : {tracks: await getMonth(month), days: month.days};
+      const statuses = await qualityData;
+      const segments = month.segments || [month];
+      const data = month.combined ? mergeMonths(segments, await Promise.all(segments.map(getMonth))) : {tracks: await getMonth(month), days: month.days};
       if (request !== requestId) return;
       monthInfo = {...month, days: data.days};
       tracks = data.tracks;
-      coverage = chartCoverage(tracks, monthInfo.days);
+      quality = statuses ? mergeQuality(segments, statuses, monthInfo.days) : {};
+      coverage = chartCoverage(tracks, monthInfo.days, statuses ? quality : null);
       const genres = [...new Set([...loaded.values()].flatMap(data => data.flatMap(genreNames)))].sort(d3.ascending);
       // Extend the domain without reassigning colors already visible in this session.
       genreColors.domain([...new Set([...genreColors.domain(), ...genres])]);

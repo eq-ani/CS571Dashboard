@@ -37,7 +37,7 @@ tfoot,footer { padding:2px 0; }
 #legend { display:flex; align-items:center; gap:5px; font-size:.82rem; }
 .swatch { display:inline-block; width:22px; height:14px; border:1px solid #adc2bd; }
 #series-key,#genre-key { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; font-size:.8rem; }
-.key-line { display:inline-block; width:16px; height:3px; vertical-align:middle; margin-right:5px; }
+.key-line { display:inline-block; width:14px; height:14px; flex-shrink:0; vertical-align:middle; margin-right:5px; }
 .rank-panel,.genre-panel { border-top:1px solid #dbe7e4; padding-top:8px; margin-top:6px; }
 .rank-panel p { font-size:.8rem; color:#425954; }
 #sort-note { margin-top:8px; }
@@ -53,7 +53,6 @@ tfoot,footer { padding:2px 0; }
 .chart-values summary { cursor:pointer; color:#13574b; }
 .chart-values th,.chart-values td { white-space:nowrap; padding:4px 8px; width:auto; font-size:.82rem; }
 #coverage { margin:0 0 12px; }
-#genre-coverage { margin:8px 0; }
 #loading { margin:0 0 12px; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .axis-label { fill:#425954; font-size:11px; font-weight:bold; }
