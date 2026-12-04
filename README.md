@@ -1,5 +1,7 @@
 # Spotify Chart Explorer
 
+[Open the published dashboard](https://eq-ani.github.io/CS571Dashboard/) · [Data and limitations](https://eq-ani.github.io/CS571Dashboard/limitations.html)
+
 Run the interactive dashboard from the project root:
 
 ```sh
@@ -51,14 +53,20 @@ For ticketed changes, name the branch `<issue-number>-<Type>` (for example, `3-F
 
 Review changes before merging into `main`, using a merge commit to preserve the branch history. The initial repository commit is the bootstrap exception and does not reference an issue. These conventions follow `eq-ani/callAIAgentCheck`.
 
-## Future GitHub hosting
+## GitHub Pages
 
-Use one shared repository. Review changes on branches and merge working updates into `main`. When the team is ready to publish, choose **Deploy from a branch** in [GitHub Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and select `main` and `/docs`. The site uses relative asset paths and includes D3 locally, so no build step or backend is needed.
+The dashboard is published at https://eq-ani.github.io/CS571Dashboard/ from `main` and `/docs`. Merged updates to that folder trigger a Pages deployment. The repository is public, as required for Pages on the current account plan.
+
+Assets use relative paths and D3 is bundled locally; no build step, API key, or backend is required. `docs/.nojekyll` keeps publication static. The original source ZIP remains ignored by Git and is not required to run the site.
+
+## Final validation
+
+See [the task walkthrough and validation checklist](validation/final-dashboard-checklist.md) for reproducible examples of all six analytical tasks, independently checked results, and monthly/annual, accessibility, and clean-checkout checks. Run the JavaScript and Python commands in the Data section to repeat the automated regressions. This is implementation validation, separate from the optional user evaluation.
 
 ## Requirements
 
 Python 3 and a modern browser. No pip packages, npm install, API keys, or live Spotify connection are required. Serve the folder over HTTP; opening the HTML directly will not load the JSON reliably. Stop the local server with Ctrl+C.
 
-## First upload
+## Local project package
 
-Extract the ZIP and use the contents of `spotify-chart-explorer/` as the repository root. Include the hidden `.gitignore` file. No Git history, credentials, raw CSV, report, or screenshots are packaged.
+A repository download contains the source, README, and all chart extracts needed to run locally with the command above. The original source ZIP and genre lookup service are needed only to regenerate or enrich data; they are not needed to view the dashboard. Keep the `docs/data` and `docs/vendor` folders with the HTML, CSS, and JavaScript.
