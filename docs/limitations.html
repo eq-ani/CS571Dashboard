@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data and limitations · Spotify Chart Explorer</title>
+<link rel="stylesheet" href="./css/style.css?v=issue5-square-legends">
+<main>
+  <header><p class="eyebrow">Spotify Chart Explorer</p><h1>Data and limitations</h1><p><a href="./index.html">Back to dashboard</a></p></header>
+  <section aria-labelledby="charts-title">
+    <h2 id="charts-title">Chart data</h2>
+    <ul>
+      <li>Daily top-50 observations come from <a href="https://www.kaggle.com/datasets/asaniczka/top-spotify-songs-in-73-countries-daily-updated">Asaniczka’s Top Spotify Songs in 73 Countries</a>. Available countries and dates vary. The full-year 2024 option preserves all 366 calendar days, including February 29; absent source dates remain gaps.</li>
+      <li>Rank is a chart position, not a stream count or Spotify popularity score. A change in rank does not measure an equivalent change in listening volume.</li>
+      <li>Chart persistence describes the selected dates only. Charting songs do not represent the full music catalog, and observed patterns do not establish causes or predict future success.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Missing and ambiguous charts</h2>
+    <ul>
+      <li>A complete chart contains one track at every rank from 1 through 50. Counts and comparisons exclude missing, incomplete, and ambiguous charts.</li>
+      <li>A missing song on a complete chart means outside the top 50. A missing, incomplete, or ambiguous chart means its position is unknown. Daily-value tables distinguish these states.</li>
+      <li>The source audit found competing rank assignments in 26 country charts on April 30, 2025. All competing source observations are retained, and those charts are flagged as ambiguous and excluded from calculations. The same policy applies to 2024.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="genres-title">
+    <h2 id="genres-title">Genres</h2>
+    <ul>
+      <li>Genre labels are sourced from iTunes using normalized song-title and primary-artist matching. They are Apple catalog classifications, separate from the Spotify chart dataset. Matching is conservative but does not guarantee recording identity.</li>
+      <li>Each track uses one primary genre. Genre share is the percentage of a country’s 50 chart entries assigned to that genre. Unclassified entries remain in the denominator.</li>
+      <li>Coverage is partial and differs by country and date. Unclassified entries may change the apparent genre mix; a zero share means no classified entries for that genre, not proof that the genre is absent.</li>
+      <li>The same eight leading classified genres are displayed in each country panel, ranked by total entries across the selection. Other classified genres are not plotted.</li>
+      <li>All country panels use matching date and percentage scales and consistent genre colors. Selecting a legend label highlights that genre across panels.</li>
+      <li>Missing, incomplete, or ambiguous charts create gaps only in the affected country’s panel.</li>
+    </ul>
+  </section>
+  <section aria-labelledby="comparisons-title">
+    <h2 id="comparisons-title">Filters and comparisons</h2>
+    <ul>
+      <li>Country and date filters apply to all three views. Song search and selection affect the song views; genre panels summarize all chart entries in the selected countries and dates.</li>
+      <li>Total chart days adds appearances across countries, so it can exceed the number of calendar days.</li>
+      <li>Focus-country comparisons use dates with complete charts in every selected country. Their comparison window can be smaller than the window used for individual heatmap counts.</li>
+      <li>Daily rank movements compare consecutive dates only when both ranks are observed on complete charts. They do not bridge chart gaps or periods outside the top 50.</li>
+    </ul>
+  </section>
+  <footer><a href="./index.html">Back to dashboard</a></footer>
+</main>
+</html>
